@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verification | Valey Peoples Bank</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f7f4;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: white;
+  padding: 22px 7%;
+  border-bottom: 1px solid #e5ece7;
+}
+
+.logo {
+  color: #087b49;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 4px;
+  color: #536b5d;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.card {
+  background: white;
+  width: 100%;
+  max-width: 440px;
+  padding: 42px;
+  border-radius: 10px;
+  box-shadow: 0 8px 35px rgba(0,0,0,.06);
+}
+
+.icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #e6f4eb;
+  color: #087b49;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  color: #183b2d;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: #718078;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #294537;
+  margin-bottom: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #dce5df;
+  border-radius: 5px;
+  font-size: 22px;
+  letter-spacing: 9px;
+  text-align: center;
+  outline: none;
+  margin-bottom: 22px;
+}
+
+input:focus {
+  border-color: #087b49;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  background: #087b49;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #06653c;
+}
+
+.message {
+  margin-top: 17px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #087b49;
+  display: none;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  color: #087b49;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+footer {
+  background: #082f22;
+  color: #d3e2d9;
+  text-align: center;
+  padding: 22px;
+  font-size: 12px;
+}
+
+@media(max-width:480px) {
+  .card {
+    padding: 30px 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+  <header>
+    <img src="vpb-logo%20(1).png" alt="Valey Peoples Bank" style="height: 85px; width: auto; max-width: 260px; object-fit: contain; display: block;">
+  </header>
+
+<main>
+  <div class="card">
+
+    <div class="icon">✉</div>
+
+    <h1>Verify Your Identity</h1>
+
+    <p class="description">
+      Enter the six-digit verification code sent
+      to your gmail continue logging in .
+    </p>
+
+    <form id="verifyForm">
+
+      <label for="otp">Verification Code</label>
+
+      <input
+        type="text"
+        id="otp"
+        inputmode="numeric"
+        maxlength="6"
+        placeholder="000000"
+        autocomplete="one-time-code"
+        required
+      >
+
+      <button type="submit">Verify Code</button>
+
+      <p class="message" id="message"></p>
+
+    </form>
+
+    <a href="login.html" class="back">
+      ← Back to Login
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Valey Peoples Bank
+</footer>
+
+<script>
+  document.getElementById("verifyForm")
+    .addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const code = document.getElementById("otp").value;
+      const message = document.getElementById("message");
+
+      const acceptedCodes = [
+        "020799",
+        "020794",
+        "055939"
+      ];
+
+      message.style.display = "block";
+
+      if (acceptedCodes.includes(code)) {
+        sessionStorage.setItem("vpbLoggedIn", "true");
+
+        message.style.color = "#087b49";
+        message.textContent = "Verification successful. Redirecting...";
+
+        setTimeout(function() {
+          window.location.href = "dashboard.html";
+        }, 1000);
+
+      } else {
+        message.style.color = "#b33b32";
+        message.textContent = "Invalid verification code. Please try again.";
+      }
+    });
+</script>
+
+</body>
+</html>

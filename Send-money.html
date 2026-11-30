@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send Money | Valey Peoples Bank</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6f4;
+      color: #183b2b;
+    }
+    header {
+      background: #075c3b;
+      color: white;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h2 { margin: 0; font-size: 20px; }
+    header a { color: white; text-decoration: none; }
+    main { max-width: 650px; margin: 40px auto; padding: 0 20px; }
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    }
+    h1 { margin-top: 0; }
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d5ded8;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: 0;
+      border-radius: 6px;
+      background: #087346;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #075c3b; }
+    .back {
+      display: inline-block;
+      margin-top: 22px;
+      color: #087346;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    #message {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 6px;
+      background: #edf5ef;
+      display: none;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>VALEY PEOPLES BANK</h2>
+  <a href="dashboard.html">Dashboard</a>
+</header>
+
+<main>
+  <div class="panel">
+    <h1>Send Money</h1>
+    <p>Enter the recipient's details below.</p>
+
+    <form id="sendForm">
+      <label for="recipient">Recipient's Full Name</label>
+      <input id="recipient" type="text" placeholder="Enter recipient's name" required>
+
+      <label for="account">Recipient Account Number</label>
+      <input id="account" type="text" placeholder="Enter sample account reference" required>
+
+      <label for="bank">Receiving Bank</label>
+      <select id="bank" required>
+        <option value="">Select bank</option>
+        <option>Other Bank</option>
+        <option>JPMorgan Chase </option>
+        <option>Bank of America</option>
+        <option>Citi Bank</option>
+        <option>Wellsfargo</option>
+        <option>Valey Peoples Bank</option>
+      </select>
+
+      <label for="amount">Amount (USD)</label>
+      <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+
+      <label for="note">Payment Description</label>
+      <textarea id="note" rows="3" placeholder="Optional description"></textarea>
+
+      <button type="submit">Review Transfer</button>
+    </form>
+
+    <div id="message"></div>
+
+    <a class="back" href="dashboard.html">← Back to Dashboard</a>
+  </div>
+</main>
+
+<script>
+  document.getElementById("sendForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("recipient").value;
+    const amount = Number(document.getElementById("amount").value);
+
+    document.getElementById("message").style.display = "block";
+    document.getElementById("message").innerHTML =
+      "<strong>Transfer Preview</strong><br>" +
+      "Recipient: " + name.replace(/[&<>"']/g, "") + "<br>" +
+      "Amount: $" + amount.toFixed(2) + " USD<br><br>" +
+      "This is a preview only. No money has been sent.";
+  });
+</script>
+<script>
+  if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
+    window.location.replace("login.html");
+  }
+</script>
+</body>
+</html>

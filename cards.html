@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cards - Valey Peoples Bank</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6f4;
+  color: #26352d;
+}
+
+header {
+  background: #075c3b;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+.container {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #075c3b;
+}
+
+.subtitle {
+  color: #68756d;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: linear-gradient(135deg, #087b49, #06452f);
+  color: white;
+  border-radius: 18px;
+  padding: 30px;
+  max-width: 430px;
+  min-height: 245px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bank-name {
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.card-type {
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.chip {
+  width: 45px;
+  height: 34px;
+  background: #d8c78c;
+  border-radius: 7px;
+  margin-top: 25px;
+}
+
+.card-number {
+  font-size: 21px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+.card-label {
+  font-size: 10px;
+  opacity: 0.8;
+  margin-bottom: 6px;
+}
+
+.card-value {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.card-details {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 30px;
+  max-width: 430px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  color: #718078;
+}
+
+.detail-value {
+  font-weight: bold;
+  text-align: right;
+}
+
+.status {
+  color: #087b49;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 25px;
+  color: #075c3b;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+@media (max-width: 500px) {
+  .container {
+    margin: 20px auto;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .card-number {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>VALEY PEOPLES BANK</h2>
+</header>
+
+<div class="container">
+
+  <h1>My Cards</h1>
+  <p class="subtitle">View your bank card information.</p>
+
+  <div class="card">
+
+    <div class="card-top">
+      <div class="bank-name">VALEY PEOPLES BANK</div>
+      <div class="card-type">DEBIT</div>
+    </div>
+
+    <div class="chip"></div>
+
+    <div class="card-number">
+      •••• •••• •••• 4821
+    </div>
+
+    <div class="card-bottom">
+      <div>
+        <div class="card-label">CARDHOLDER</div>
+        <div class="card-value">DORA WERNER</div>
+      </div>
+
+      <div>
+        <div class="card-label">EXPIRES</div>
+        <div class="card-value">09/29</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card-details">
+
+    <h3>Card Details</h3>
+
+    <div class="detail-row">
+      <span class="detail-label">Cardholder</span>
+      <span class="detail-value">Dora Werner</span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Card Type</span>
+      <span class="detail-value">Debit Card</span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Card Number</span>
+      <span class="detail-value">•••• 4821</span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Expiry Date</span>
+      <span class="detail-value">09/29</span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Status</span>
+      <span class="detail-value status" id="cardStatus">Active</span>
+    </div>
+
+  </div>
+
+  <a class="back" href="dashboard.html">← Back to Dashboard</a>
+  <div class="card-details">
+    <h3>Card Management</h3>
+    <p>Manage your card settings.</p>
+  
+    <button type="button" id="freezeCard">Freeze Card</button>
+    <button type="button" id="unfreezeCard">Unfreeze Card</button>
+    <button type="button" id="deactivateCard">Deactivate Card</button>
+    <button type="button" id="reportLost">Report Card Lost</button>
+  
+    <p id="cardMessage"></p>
+  </div>
+
+</div>
+<script>
+const status = document.getElementById("cardStatus");
+const message = document.getElementById("cardMessage");
+
+function updateStatus(newStatus, text) {
+  status.textContent = newStatus;
+  message.textContent = text;
+}
+
+document.getElementById("freezeCard").onclick = function() {
+  if (status.textContent === "Active") {
+    updateStatus("Frozen", "Your card has been frozen.");
+  } else {
+    message.textContent = "This action is not available for the current card status.";
+  }
+};
+
+document.getElementById("unfreezeCard").onclick = function() {
+  if (status.textContent === "Frozen") {
+    updateStatus("Active", "Your card is active again.");
+  } else {
+    message.textContent = "Only a frozen card can be unfrozen.";
+  }
+};
+
+document.getElementById("deactivateCard").onclick = function() {
+  if (status.textContent === "Active" || status.textContent === "Frozen") {
+    updateStatus("Deactivated", "Your card has been deactivated.");
+  } else {
+    message.textContent = "This card cannot be deactivated again.";
+  }
+};
+
+document.getElementById("reportLost").onclick = function() {
+  if (status.textContent !== "Deactivated" && status.textContent !== "Lost") {
+    updateStatus("Lost", "Your card has been marked as lost.");
+  } else {
+    message.textContent = "This action is not available for the current card status.";
+  }
+};
+</script>
+<script>
+  if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
+    window.location.replace("login.html");
+  }
+</script>
+</body>
+</html>

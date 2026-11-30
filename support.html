@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Support | Valey Peoples Bank</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6f4;
+      color: #183b2b;
+    }
+    header {
+      background: #075c3b;
+      color: white;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h2 { margin: 0; font-size: 20px; }
+    header a { color: white; text-decoration: none; }
+    main { max-width: 850px; margin: 40px auto; padding: 0 20px; }
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.05);
+      margin-bottom: 22px;
+    }
+    h1, h2 { margin-top: 0; }
+    .contact-item {
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .contact-item:last-child { border-bottom: 0; }
+    label {
+      display: block;
+      margin: 17px 0 8px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d5ded8;
+      border-radius: 6px;
+      font-size: 15px;
+      font-family: Arial, sans-serif;
+    }
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 15px;
+      background: #087346;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #message {
+      display: none;
+      background: #edf5ef;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 18px;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 15px;
+      color: #087346;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>VALEY PEOPLES BANK</h2>
+  <a href="dashboard.html">Dashboard</a>
+</header>
+
+<main>
+
+  <section class="panel">
+    <h1>Customer Support</h1>
+    <p>We're here to help with your questions and enquiries.</p>
+
+    <div class="contact-item">
+      <strong>Email Support</strong>
+      <p>vpbassist@outlook.com</p>
+    </div>
+
+    <div class="contact-item">
+      <strong>Telephone Support</strong>
+      <p>+1 912 229-6700</p>
+    </div>
+
+    <div class="contact-item">
+      <strong>Support Hours</strong>
+      <p>Monday – Friday</p>
+      <p>9:00 AM – 5:00 PM </p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Send Us a Message</h2>
+    <p>Complete the form below with your enquiry.</p>
+
+    <form id="supportForm">
+
+      <label for="name">Full Name</label>
+      <input id="name" type="text" placeholder="Your full name" required>
+
+      <label for="email">Email Address</label>
+      <input id="email" type="email" placeholder="Your email address" required>
+
+      <label for="subject">Enquiry Type</label>
+      <select id="subject" required>
+        <option value="">Select an enquiry type</option>
+        <option>Account Enquiry</option>
+        <option>Online Banking</option>
+        <option>Transfers and Withdrawals</option>
+        <option>Technical Assistance</option>
+        <option>General Enquiry</option>
+      </select>
+
+      <label for="details">Message</label>
+      <textarea id="details" rows="5" placeholder="Write your message here..." required></textarea>
+
+      <button type="submit">Submit Enquiry</button>
+    </form>
+
+    <div id="message">
+      Your enquiry has been prepared. This preview does not send or store messages.
+    </div>
+
+    <a class="back" href="dashboard.html">← Back to Dashboard</a>
+  </section>
+
+</main>
+
+<script>
+  document.getElementById("supportForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("message").style.display = "block";
+  });
+</script>
+<script>
+  if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
+    window.location.replace("login.html");
+  }
+</script>
+</body>
+</html>

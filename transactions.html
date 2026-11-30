@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transaction History | VPB</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f3f7f5;
+  color: #26352e;
+}
+
+header {
+  background: #075c3b;
+  color: white;
+  padding: 22px 7%;
+}
+
+header h2 {
+  letter-spacing: 1px;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.top h1 {
+  color: #075c3b;
+  margin-bottom: 7px;
+}
+
+.summary {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.summary p {
+  color: #77847c;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.summary h2 {
+  color: #075c3b;
+  font-size: 27px;
+}
+
+.search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce5df;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  outline: none;
+}
+
+.history {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.history h3 {
+  margin-bottom: 15px;
+  color: #075c3b;
+}
+
+.transaction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 5px;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.transaction:last-child {
+  border-bottom: none;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #e7f3ec;
+  color: #087b49;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.details h4 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.details p {
+  color: #89938d;
+  font-size: 12px;
+}
+
+.right {
+  text-align: right;
+}
+
+.amount {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.credit {
+  color: #087b49;
+}
+
+.debit {
+  color: #bd4545;
+}
+
+.status {
+  font-size: 11px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e7f3ec;
+  color: #087b49;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 25px;
+  color: #075c3b;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+@media(max-width: 550px) {
+  .container {
+    margin-top: 25px;
+  }
+
+  .history {
+    padding: 15px;
+  }
+
+  .transaction {
+    gap: 8px;
+  }
+
+  .left {
+    gap: 8px;
+  }
+
+  .icon {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+
+  .details h4 {
+    font-size: 12px;
+  }
+
+  .amount {
+    font-size: 12px;
+  }
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  padding: 28px;
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+}
+
+.modal-content h2 {
+  color: #075c3b;
+  margin-bottom: 22px;
+}
+
+.modal-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf1ee;
+  font-size: 14px;
+}
+
+.modal-detail span {
+  color: #89938d;
+}
+
+.modal-detail strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 27px;
+  color: #68756e;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>VALEY PEOPLES BANK</h2>
+</header>
+
+<div class="container">
+
+  <div class="top">
+    <div>
+      <h1>Transaction History</h1>
+      <p>View and review your recent transactions.</p>
+    </div>
+  </div>
+
+  <div class="summary">
+    <p>Account Holder</p>
+    <h2>Dora Werner</h2>
+  </div>
+
+  <input
+    type="text"
+    class="search"
+    id="search"
+    placeholder="Search transactions..."
+  >
+
+  <div class="history">
+    <h3>Recent Transactions</h3>
+    <div class="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="received">Received</button>
+      <button class="filter" data-filter="sent">Sent</button>
+
+    </div>
+    <div class="transaction clickable" onclick="showTransaction(this)">
+      <div class="left">
+        <div class="icon">↓</div>
+        <div class="details">
+          <h4>Received from Hans Werner Bukowski</h4>
+          <p>Oct 8, 2026 · Money received</p>
+        </div>
+      </div>
+      <div class="right">
+        <div class="amount credit">+$820.00</div>
+        <span class="status">Completed</span>
+      </div>
+    </div>
+
+    <div class="transaction clickable" onclick="showTransaction(this)">
+      <div class="left">
+        <div class="icon">↑</div>
+        <div class="details">
+          <h4>Sent to Tamara Werner</h4>
+          <p>Oct 6, 2026 · Money sent</p>
+        </div>
+      </div>
+      <div class="right">
+        <div class="amount debit">-$360.00</div>
+        <span class="status">Completed</span>
+      </div>
+    </div>
+
+    <div class="transaction clickable" onclick="showTransaction(this)">
+      <div class="left">
+        <div class="icon">🛒</div>
+        <div class="details">
+          <h4>Online Purchase – Amazon</h4>
+          <p>Oct 5, 2026 · Online payment</p>
+        </div>
+      </div>
+      <div class="right">
+        <div class="amount debit">-$145.00</div>
+        <span class="status">Completed</span>
+      </div>
+    </div>
+
+    <div class="transaction clickable" onclick="showTransaction(this)">
+      <div class="left">
+        <div class="icon">↓</div>
+        <div class="details">
+          <h4>Received from Michael Werner</h4>
+          <p>Oct 4, 2026 · Money received</p>
+        </div>
+      </div>
+      <div class="right">
+        <div class="amount credit">+$2,450.00</div>
+        <span class="status">Completed</span>
+      </div>
+    </div>
+
+    <div class="transaction clickable" onclick="showTransaction(this)">
+      <div class="left">
+        <div class="icon">🛍</div>
+        <div class="details">
+          <h4>Grocery Payment</h4>
+          <p>Oct 3, 2026 · Purchase</p>
+        </div>
+      </div>
+      <div class="right">
+        <div class="amount debit">-$218.50</div>
+        <span class="status">Completed</span>
+      </div>
+    </div>
+
+    <div class="transaction clickable" onclick="showTransaction(this)">
+      <div class="left">
+        <div class="icon">↓</div>
+        <div class="details">
+          <h4>Monthly Pension Payment</h4>
+          <p>Oct 2, 2026 · Money received</p>
+        </div>
+      </div>
+      <div class="right">
+        <div class="amount credit">+$1,800.00</div>
+        <span class="status">Completed</span>
+      </div>
+    </div>
+
+    <div class="transaction clickable" onclick="showTransaction(this)">
+      <div class="left">
+        <div class="icon">⚡</div>
+        <div class="details">
+          <h4>Utility Bill Payment</h4>
+          <p>Oct 1, 2026 · Bill payment</p>
+        </div>
+      </div>
+      <div class="right">
+        <div class="amount debit">-$96.75</div>
+        <span class="status">Completed</span>
+      </div>
+    </div>
+
+    <p id="noResults" style="display:none; padding:20px 0; color:#89938d;">
+      No matching transactions found.
+    </p>
+
+  </div>
+
+  <a class="back" href="dashboard.html">← Back to Dashboard</a>
+
+</div>
+
+<div class="modal" id="transactionModal">
+  <div class="modal-content">
+    <span class="close-modal" id="closeModal">&times;</span>
+
+    <h2>Transaction Details</h2>
+
+    <div class="modal-detail">
+      <span>Description</span>
+      <strong id="detailDescription"></strong>
+    </div>
+
+    <div class="modal-detail">
+      <span>Date</span>
+      <strong id="detailDate"></strong>
+    </div>
+
+    <div class="modal-detail">
+      <span>Amount</span>
+      <strong id="detailAmount"></strong>
+    </div>
+
+    <div class="modal-detail">
+      <span>Transaction Type</span>
+      <strong id="detailType"></strong>
+    </div>
+
+    <div class="modal-detail">
+      <span>Status</span>
+      <strong>Completed</strong>
+    </div>
+  </div>
+</div>
+
+<script>
+  const search = document.getElementById("search");
+  const transactions = document.querySelectorAll(".transaction");
+  const filters = document.querySelectorAll(".filter");
+  const noResults = document.getElementById("noResults");
+
+  const modal = document.getElementById("transactionModal");
+  const closeModal = document.getElementById("closeModal");
+
+  let currentFilter = "all";
+
+  function showTransaction(item) {
+    const description = item.querySelector(".details h4").textContent;
+    const date = item.querySelector(".details p").textContent;
+    const amount = item.querySelector(".amount").textContent;
+    const type = amount.startsWith("+") ? "Money Received" : "Money Sent";
+
+    document.getElementById("detailDescription").textContent = description;
+    document.getElementById("detailDate").textContent = date;
+    document.getElementById("detailAmount").textContent = amount;
+    document.getElementById("detailType").textContent = type;
+
+    modal.style.display = "flex";
+  }
+
+  closeModal.addEventListener("click", function() {
+    modal.style.display = "none";
+  });
+
+  modal.addEventListener("click", function(event) {
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+
+  function filterTransactions() {
+    const query = search.value.toLowerCase();
+    let visible = 0;
+
+    transactions.forEach(function(item) {
+      const amount = item.querySelector(".amount");
+      const isReceived = amount.classList.contains("credit");
+      const matchesSearch = item.textContent.toLowerCase().includes(query);
+
+      const matchesFilter =
+        currentFilter === "all" ||
+        (currentFilter === "received" && isReceived) ||
+        (currentFilter === "sent" && !isReceived);
+
+      const show = matchesSearch && matchesFilter;
+
+      item.style.display = show ? "flex" : "none";
+
+      if (show) visible++;
+    });
+
+    noResults.style.display = visible === 0 ? "block" : "none";
+  }
+
+  search.addEventListener("input", filterTransactions);
+
+  filters.forEach(function(button) {
+    button.addEventListener("click", function() {
+      currentFilter = this.dataset.filter;
+
+      filters.forEach(function(filter) {
+        filter.classList.remove("active");
+      });
+
+      this.classList.add("active");
+      filterTransactions();
+    });
+  });
+</script>
+<script>
+  if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
+    window.location.replace("login.html");
+  }
+</script>
+</body>
+</html>

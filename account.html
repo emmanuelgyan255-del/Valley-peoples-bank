@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Details | Valey Peoples Bank</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6f4;
+      color: #183b2b;
+    }
+    header {
+      background: #075c3b;
+      color: white;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h2 { margin: 0; font-size: 20px; }
+    header a { color: white; text-decoration: none; }
+    main { max-width: 850px; margin: 40px auto; padding: 0 20px; }
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    }
+    h1 { margin-top: 0; }
+    .detail {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 18px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .detail:last-child { border-bottom: 0; }
+    .detail span { color: #68776e; }
+    .detail strong { text-align: right; }
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      color: #087346;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    @media (max-width: 500px) {
+      .detail { font-size: 14px; }
+      .panel { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>VALEY PEOPLES BANK</h2>
+    <a href="dashboard.html">Dashboard</a>
+  </header>
+
+  <main>
+    <div class="panel">
+      <h1>Account Details</h1>
+      <p>Account information overview</p>
+
+      <div class="detail">
+        <span>Account Holder</span>
+        <strong>Dora Werner</strong>
+      </div>
+
+      <div class="detail">
+        <span>Account Type</span>
+        <strong>Personal Checking</strong>
+      </div>
+
+      <div class="detail">
+        <span>Account Number</span>
+        <strong>•••• •••• 4821</strong>
+      </div>
+
+      <div class="detail">
+        <span>Currency</span>
+        <strong>US Dollar (USD)</strong>
+      </div>
+
+      <div class="detail">
+        <span>Account Balance</span>
+        <strong>$167,000.00 USD</strong>
+      </div>
+
+      <div class="detail">
+        <span>Account Status</span>
+        <strong>Under Review</strong>
+      </div>
+
+      <a class="back" href="dashboard.html">← Back to Dashboard</a>
+    </div>
+  </main>
+  <script>
+    if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
+      window.location.replace("login.html");
+    }
+  </script>
+</body>
+</html>

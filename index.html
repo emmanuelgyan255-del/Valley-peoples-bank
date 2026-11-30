@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valey Peoples Bank</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #183b2d;
+  background: #ffffff;
+}
+
+header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.logo {
+  color: #087b49;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 4px;
+  color: #536b5d;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #294537;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #07834c;
+}
+
+nav .login {
+  background: #087b49;
+  color: white;
+  padding: 13px 24px;
+  border-radius: 5px;
+}
+
+.hero {
+  min-height: 510px;
+  padding: 90px 9%;
+  display: flex;
+  align-items: center;
+  background-image:
+    linear-gradient(rgba(0, 40, 25, 0.45), rgba(0, 40, 25, 0.45)),
+    url("/vpb-homepage-photo.png.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.12;
+  margin-bottom: 24px;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #e0eee6;
+  margin-bottom: 32px;
+}
+
+.primary-button {
+  display: inline-block;
+  background: white;
+  color: #087b49;
+  padding: 15px 27px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.services {
+  padding: 75px 8%;
+  text-align: center;
+}
+
+.services h2,
+.about h2 {
+  font-size: 32px;
+  margin-bottom: 14px;
+}
+
+.section-intro {
+  color: #718078;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  padding: 35px 26px;
+  background: #f7faf8;
+  border: 1px solid #e7eee9;
+  border-radius: 9px;
+  text-align: left;
+}
+
+.service-card .symbol {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  color: #087b49;
+  margin-bottom: 13px;
+}
+
+.service-card p {
+  color: #66756c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.about {
+  padding: 70px 10%;
+  text-align: center;
+  background: #f3f8f4;
+}
+
+.about p {
+  max-width: 700px;
+  margin: auto;
+  color: #65766c;
+  line-height: 1.9;
+}
+
+footer {
+  background: #082f22;
+  color: white;
+  padding: 38px 8%;
+  text-align: center;
+}
+
+footer p {
+  color: #c5d9ce;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  header {
+    height: auto;
+    padding: 20px 6%;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 17px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 75px 7%;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="vpb-logo%20(1).png" alt="Valey Peoples Bank" style="height: 85px; width: auto; max-width: 260px; object-fit: contain; display: block;">
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="login.html" class="login">Login</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Banking Made Simple.</h1>
+    <p>
+      Discover a convenient digital banking experience.
+      Explore account management, payment interfaces
+      and everyday banking tools in one place.
+    </p>
+    <a href="login.html" class="primary-button">
+      Access Your Account
+    </a>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2>Banking Services</h2>
+  <p class="section-intro">
+    Explore the services available through our banking interface.
+  </p>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <img
+        src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700"
+        alt="Personal banking"
+        style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:15px;"
+      >
+      <h3>Personal Banking</h3>
+      <p>Explore account information and everyday banking tools.</p>
+    </div>
+  
+    <div class="service-card">
+      <img
+        src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=700"
+        alt="Digital banking"
+        style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:15px;"
+      >
+      <h3>Digital Banking</h3>
+      <p>Explore digital account management and payment interfaces.</p>
+    </div>
+  
+    <div class="service-card">
+      <img
+        src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700"
+        alt="Customer support"
+        style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:15px;"
+      >
+      <h3>Customer Support</h3>
+      <p>Find information and assistance within the website.</p>
+    </div>
+  
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About Valey Peoples Bank</h2>
+
+  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:35px; margin-top:30px;">
+
+    <div style="flex:1; min-width:260px;">
+      <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900"
+        alt="Modern financial district building"
+        style="width:100%; max-height:340px; object-fit:cover; border-radius:14px;"
+      >
+    </div>
+
+    <div style="flex:1; min-width:260px; text-align:left;">
+      <h3>Banking Designed Around You</h3>
+
+      <p>
+        Valey Peoples Bank is built around the idea that
+        banking should be simple, accessible and convenient.
+        We aim to make everyday banking easier through a
+        modern and customer-focused digital experience.
+      </p>
+
+      <p>
+        Our banking platform brings together account
+        management, payment interfaces and customer
+        assistance in one organised environment.
+      </p>
+
+      <p>
+        At Valey Peoples Bank, convenience, clarity and
+        customer experience are at the heart of our vision
+        for modern banking.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer id="contact">
+  <h3>VALEY PEOPLES BANK</h3>
+  <p>Banking Made Simple.</p>
+  <p>Customer Care: <a href="mailto:vpbassist@outlook.com" style="color:inherit; text-decoration:underline;">vpbassist@outlook.com</a></p>
+  <p>©️ 2026 Valey Peoples Bank</p>
+</footer>
+
+</body>
+</html>

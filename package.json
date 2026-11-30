@@ -1,0 +1,11 @@
+{
+  "name": "valey-peoples-bank",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "vite --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}
