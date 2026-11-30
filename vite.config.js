@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
 export default defineConfig({
-  base: '/valey-peoples-bank/',
+  base: '/valley-peoples-bank/',
   build: {
     rollupOptions: {
       input: {
