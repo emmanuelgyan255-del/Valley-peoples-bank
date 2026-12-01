@@ -80,6 +80,17 @@
     <img src="https://raw.githubusercontent.com/emmanuelgyan255-del/Valley-peoples-bank/main/vpb-logo%20(1).png" alt="Valey Peoples Bank" style="height: 85px; width: auto; max-width: 260px; object-fit: contain; display: block;">
   
     <div style="display:flex; align-items:center; gap:18px;">
+      <button
+  type="button"
+  onclick="showNotification()"
+  title="Notifications"
+  style="position:relative; display:flex; align-items:center; justify-content:center; width:46px; height:46px; border:1px solid #dce9e1; border-radius:50%; background:#f5faf7; color:#075c3b; cursor:pointer;"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+    <path d="M10 21h4"/>
+  </svg>
+</button>
   
       <a href="account.html" title="Account Details" style="text-decoration:none; color:#075c3b; display:flex; align-items:center; justify-content:center; width:46px; height:46px; border:1px solid #dce9e1; border-radius:50%; background:#f5faf7;">
         <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -310,10 +321,13 @@
         balance.textContent = "••••••••••";
         balanceVisible = false;
       } else {
-        balance.textContent = "$147,000.00 USD";
+        balance.textContent = "$147,262.57";
         balanceVisible = true;
       }
     }
+    function showNotification() {
+  alert("No new notification");
+}
   </script>
   <script>
     if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
