@@ -110,15 +110,9 @@
   document.getElementById("withdrawForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const amount = Number(document.getElementById("amount").value);
-    const method = document.getElementById("method").value;
-
-    document.getElementById("message").style.display = "block";
-    document.getElementById("message").innerHTML =
-      "<strong>Withdrawal Preview</strong><br>" +
-      "Method: " + method + "<br>" +
-      "Amount: $" + amount.toFixed(2) + " USD<br><br>" +
-      "This is a preview only. No funds have been withdrawn.";
+    const message = document.getElementById("message");
+    message.style.display = "block";
+    message.innerHTML = "<strong>Account pending, contact customer.</strong>";
   });
 </script>
 <script>
