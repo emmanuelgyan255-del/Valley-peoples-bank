@@ -15,7 +15,9 @@ export default defineConfig({
         transactions: resolve(__dirname, 'transactions.html'),
         sendMoney: resolve(__dirname, 'Send-money.html'),
         withdraw: resolve(__dirname, 'withdraw.html'),
-        support: resolve(__dirname, 'support.html')
+        support: resolve(__dirname, 'support.html'),
+        createAccount: resolve(__dirname, 'create-account.html'),
+        
       }
     }
   }
