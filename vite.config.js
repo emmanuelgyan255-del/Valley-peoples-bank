@@ -17,7 +17,7 @@ export default defineConfig({
         withdraw: resolve(__dirname, 'withdraw.html'),
         support: resolve(__dirname, 'support.html'),
         createAccount: resolve(__dirname, 'create-account.html'),
-        
+        changePassword: resolve(__dirname, 'change-password.html')
       }
     }
   }
