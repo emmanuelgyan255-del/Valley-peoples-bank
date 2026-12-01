@@ -120,15 +120,9 @@
   document.getElementById("sendForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const name = document.getElementById("recipient").value;
-    const amount = Number(document.getElementById("amount").value);
-
-    document.getElementById("message").style.display = "block";
-    document.getElementById("message").innerHTML =
-      "<strong>Transfer Preview</strong><br>" +
-      "Recipient: " + name.replace(/[&<>"']/g, "") + "<br>" +
-      "Amount: $" + amount.toFixed(2) + " USD<br><br>" +
-      "This is a preview only. No money has been sent.";
+    const message = document.getElementById("message");
+    message.style.display = "block";
+    message.innerHTML = "<strong>Account pending, contact customer.</strong>";
   });
 </script>
 <script>
