@@ -135,35 +135,86 @@
   <p style="margin-top:15px;">Account Holder: Dora Werner</p>
 </section>
 
-    <section class="cards">
-      <div class="card">
-        <h3>Send Money</h3>
-        <p>View the money transfer options.</p>
-        <a href="./Send-money.html">Continue</a>
-      </div>
+   <section class="cards action-tiles">
+  <a href="./Send-money.html" class="card action-tile">
+    <span class="tile-icon">↗</span>
+    <h3>Send Money</h3>
+    <p>Transfer options</p>
+  </a>
 
-      <div class="card">
-        <h3>Withdraw</h3>
-        <p>View the withdrawal options.</p>
-        <a href="withdraw.html">Continue</a>
-      </div>
+  <a href="withdraw.html" class="card action-tile">
+    <span class="tile-icon">↓</span>
+    <h3>Withdraw</h3>
+    <p>Withdrawal options</p>
+  </a>
 
-    
+  <a href="cards.html" class="card action-tile">
+    <span class="tile-icon">▣</span>
+    <h3>My Cards</h3>
+    <p>View card details</p>
+  </a>
 
-      <div class="card">
-        <h3>My Cards</h3>
-        <p>View your bank cards and card information.</p>
-        <a href="cards.html">View Cards</a>
-      </div>
+  <a href="support.html" class="card action-tile">
+    <span class="tile-icon">✉</span>
+    <h3>Customer Support</h3>
+    <p>Get assistance</p>
+  </a>
+</section>
 
-      <div class="card">
-        <h3>Customer Support</h3>
-        <p>Contact our support team for assistance and enquiries.</p>
-        <a href="support.html">Contact Support</a>
-      </div>
+<style>
+  .action-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
 
-    </section>
+  .action-tile {
+    min-height: 180px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 16px;
+    padding: 18px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
 
+  .action-tile:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  }
+
+  .action-tile .tile-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e6f3ec;
+    color: #087443;
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+
+  .action-tile h3 {
+    margin: 0 0 8px;
+  }
+
+  .action-tile p {
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    .action-tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
     <section class="transactions">
       <h3>Recent Sample Transactions</h3>
 
