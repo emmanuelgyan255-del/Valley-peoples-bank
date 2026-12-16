@@ -1,5 +1,6 @@
 
 import { supabase } from "./supabase.js";
+console.log("ADMIN JS FILE LOADED");
 
 const ADMIN_ID = "e9874f2b-d7c6-482c-9096-2fcb0d5a1fdb";
 
@@ -611,10 +612,17 @@ activeProfile.addEventListener("change", async function() {
 async function restoreAdminSession() {
   const { data, error } = await supabase.auth.getSession();
 
-  if (error || !data.session) return;
+  if (error || !data.session) {
+    document.getElementById("adminLogin").hidden = false;
+    document.getElementById("adminDashboard").hidden = true;
+    return;
+  } 
+  
 
   if (data.session.user.id !== ADMIN_ID) {
     await supabase.auth.signOut();
+    document.getElementById("adminLogin").hidden = false;
+    document.getElementById("adminDashboard").hidden = true;
     return;
   }
 
@@ -624,7 +632,6 @@ async function restoreAdminSession() {
   await loadProfiles();
   resetInactivityTimer();
 }
-
 restoreAdminSession();
 // AUTOMATIC LOGOUT AFTER 15 MINUTES OF INACTIVITY
 let inactivityTimer;
