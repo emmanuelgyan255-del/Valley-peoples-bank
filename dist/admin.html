@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VPB Admin</title>
+  <script type="module" crossorigin src="/Valley-peoples-bank/assets/admin-B_otbqZf.js"></script>
+  <link rel="modulepreload" crossorigin href="/Valley-peoples-bank/assets/supabase-wUlOWOmp.js">
+  <link rel="stylesheet" crossorigin href="/Valley-peoples-bank/assets/admin-BAqR9NLS.css">
+</head>
+<body>
+
+  
+  <main class="admin-login" id="adminLogin" hidden>
+    <img
+      src="https://raw.githubusercontent.com/emmanuelgyan255-del/Valley-peoples-bank/main/vpb-logo%20(1).png"
+      alt="Valey Peoples Bank"
+    >
+
+    <h2>Admin Login</h2>
+    <p>Authorised administrator access</p>
+
+    <form id="adminLoginForm">
+      <label for="adminEmail">Admin Email</label>
+      <input type="email" id="adminEmail" required>
+
+      <label for="adminPassword">Password</label>
+      <input type="password" id="adminPassword" required>
+
+      <button type="submit">Login</button>
+      <p id="loginMessage"></p>
+    </form>
+
+  </main>
+
+  <main class="admin-dashboard" id="adminDashboard" hidden>
+    <div class="admin-topbar">
+      <!-- LOGOUT BUTTON CHECK -->
+      <button type="button" id="adminLogoutButton">
+        Log Out
+      </button>
+    </div>
+
+    <h2>Account Management</h2>
+    <p>Manage profiles.</p>
+
+    <section class="profile-card">
+        <h3>Active Customer Profile</h3>
+      
+        <label for="activeProfile">Choose customer profile</label>
+        <select id="activeProfile">
+          <option value="profile1">Profile 1 — Dora Werner</option>
+          <option value="profile2">Profile 2 — Additional Account</option>
+        </select>
+      
+        <p id="activeProfileMessage">
+          Currently selected: Profile 1 — Dora Werner
+        </p>
+      
+        <section class="profile-card">
+          <h3>Profile 1 — Original Account</h3>
+        
+          <label for="profile1Name">Account Holder Name</label>
+          <input type="text" id="profile1Name" placeholder="Enter name">
+        
+          <label for="profile1Balance">Balance</label>
+          <input type="number" id="profile1Balance" min="0" step="0.01">
+        
+          <label for="profile1Currency">Currency</label>
+          <select id="profile1Currency">
+            <option value="USD">USD — US Dollar</option>
+            <option value="GBP">GBP — British Pound</option>
+            <option value="EUR">EUR — Euro</option>
+          </select>
+        
+          <label for="profile1AccountNumber">Account Number</label>
+          <input type="text" id="profile1AccountNumber" maxlength="20">
+        
+          <div class="admin-actions">
+            <button type="button" id="saveProfile1Button">
+              Save Profile 1
+            </button>
+          </div>
+        
+          <p id="profile1Message"></p>
+        </section>
+
+
+  <p id="profile1Message"></p>
+  <hr>
+
+<h4>Profile 1 —Transaction Editor</h4>
+<p>Edit up to two existing transactions. Other transaction records will remain unchanged.</p>
+
+<div id="profile1Transactions"></div>
+
+<p id="profile1TransactionMessage"></p>
+</section>
+
+
+    <section class="profile-card">
+      <h3>Profile 2 — Additional Account</h3>
+
+      <label for="profileName">Account Holder Name</label>
+      <input type="text" id="profileName" placeholder="Enter name">
+
+      <label for="profileBalance">Balance</label>
+<input type="number" id="profileBalance" placeholder="Enter balance" min="0" step="0.01">
+
+<label for="profileCurrency">Currency</label>
+<select id="profileCurrency">
+  <option value="USD">USD — US Dollar</option>
+  <option value="GBP">GBP — British Pound</option>
+  <option value="EUR">EUR — Euro</option>
+</select>
+
+      <label for="profileAccountNumber">Account Number</label>
+<input
+  type="text"
+  id="profileAccountNumber"
+  placeholder="Enter account number"
+  maxlength="20"
+>
+
+      <h4>Transactions</h4>
+      <p>The original transaction history will be copied from Profile 1.</p>
+
+      <div id="extraTransactions"></div>
+
+      <button type="button" id="addTransactionButton">
+        Add Transaction
+      </button>
+
+      <div class="admin-actions">
+        <button type="button" id="saveProfileButton">Save Profile 2</button>
+        <button type="button" id="deleteProfileButton">Delete Profile 2</button>
+      </div>
+
+      <p id="profileMessage"></p>
+    </section>
+
+
+  </main>
+
+</body>
+</html>

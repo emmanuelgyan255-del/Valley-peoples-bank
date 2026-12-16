@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Valey Peoples Bank</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6f4;
+      color: #183b2b;
+    }
+    header {
+  background: white;
+  color: #075c3b;
+  padding: 20px 7%;
+}
+    header h2 { margin: 0; font-size: 20px; }
+    header a { color: white; text-decoration: none; }
+    main { max-width: 1050px; margin: 40px auto; padding: 0 20px; }
+    .welcome { margin-bottom: 25px; }
+    .welcome h1 { margin-bottom: 8px; }
+    .balance {
+      background: #075c3b;
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+    }
+    .balance p { margin: 0 0 12px; }
+    .balance h2 { font-size: 36px; margin: 0; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    }
+    .card h3 { margin-top: 0; }
+    .card a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #087346;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .transactions {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+    .transaction {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .transaction:last-child { border-bottom: 0; }
+    .received { color: #087346; }
+    .sent { color: #b33b3b; }
+    @media (max-width: 500px) {
+      header { padding: 18px; }
+      .balance h2 { font-size: 29px; }
+      .transaction { font-size: 14px; }
+    }
+  </style>
+  <script type="module" crossorigin src="/Valley-peoples-bank/assets/dashboard-1VzRzNGI.js"></script>
+  <link rel="modulepreload" crossorigin href="/Valley-peoples-bank/assets/supabase-wUlOWOmp.js">
+</head>
+<body>
+
+  <header style="display:flex; justify-content:space-between; align-items:center; padding:15px 7%; background:white;">
+    <img src="https://raw.githubusercontent.com/emmanuelgyan255-del/Valley-peoples-bank/main/vpb-logo%20(1).png" alt="Valey Peoples Bank" style="height: 85px; width: auto; max-width: 260px; object-fit: contain; display: block;">
+  
+    <div style="display:flex; align-items:center; gap:18px;">
+      <button
+  type="button"
+  onclick="showNotification()"
+  title="Notifications"
+  style="position:relative; display:flex; align-items:center; justify-content:center; width:46px; height:46px; border:1px solid #dce9e1; border-radius:50%; background:#f5faf7; color:#075c3b; cursor:pointer;"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+    <path d="M10 21h4"/>
+  </svg>
+</button>
+      <div id="notificationPopup" style="
+  display:none;
+  position:absolute;
+  top:58px;
+  right:0;
+  width:280px;
+  background:white;
+  border:1px solid #e5ebe7;
+  border-radius:12px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.13);
+  z-index:1000;
+  padding:18px;
+  color:#183b2b;
+">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+    <strong>Notifications</strong>
+    <span style="font-size:11px; background:#e6f3ec; color:#087346; padding:5px 9px; border-radius:20px;">0 New</span>
+  </div>
+
+  <div style="text-align:center; padding:20px 5px;">
+    <div style="font-size:30px; margin-bottom:10px;">🔔</div>
+    <strong>No new notification</strong>
+    <p style="font-size:13px; color:#718078; margin-bottom:0;">
+      You're all caught up. Check back later for updates.
+    </p>
+  </div>
+</div>
+  
+      <a href="account.html" title="Account Details" style="text-decoration:none; color:#075c3b; display:flex; align-items:center; justify-content:center; width:46px; height:46px; border:1px solid #dce9e1; border-radius:50%; background:#f5faf7;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M5 21a7 7 0 0 1 14 0"/>
+        </svg>
+      </a>
+  
+      <a href="login.html" onclick="sessionStorage.removeItem('vpbLoggedIn')" style="color:#075c3b; text-decoration:none; font-weight:600;">
+        Log Out
+      </a>
+  
+    </div>
+  </header>
+
+  <main>
+    <div style="
+  background:#fff4df;
+  border-left:5px solid #d99a28;
+  padding:18px 22px;
+  border-radius:8px;
+  margin:0 0 25px;
+  color:#594313;
+">
+  <h3 style="margin:0 0 8px; color:#8a5b08;">
+    Account Pending Review
+  </h3>
+  <p style="margin:0; line-height:1.6;">
+    Your account is currently pending review.
+    Please contact Customer Support for further assistance.
+  </p>
+  
+</div>
+
+<section class="welcome">
+  <h1>Welcome, <span id="welcomeName">Loading...</span></h1>
+  <p>Here's an overview of your account.</p>
+</section>
+
+<section class="balance">
+  <p>Current Balance</p>
+
+  
+<div style="display:flex; align-items:center; gap:12px;">
+  <h2 id="balanceAmount" style="margin:0;">Loading...</h2>
+
+  <button
+    id="balanceToggle"
+    type="button"
+    onclick="toggleBalance()"
+    title="Hide or show balance"
+    aria-label="Hide balance"
+    style="border:none; background:transparent; cursor:pointer; padding:4px; color:inherit;"
+  >
+    <svg id="balanceEyeIcon" xmlns="http://www.w3.org/2000/svg"
+      width="23" height="23" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </button>
+</div>
+
+
+  <p style="margin-top:15px;">
+    Account Holder: <span id="accountHolderName">Loading...</span>
+  </p>
+</section>
+
+   <section class="cards action-tiles">
+  <a href="./Send-money.html" class="card action-tile">
+    <span class="tile-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 17 17 7"/>
+        <path d="M7 7h10v10"/>
+      </svg>
+    </span>
+    <h3>Send Money</h3>
+    <p>Transfer options</p>
+  </a>
+
+  <a href="withdraw.html" class="card action-tile">
+    <span class="tile-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v13"/>
+        <path d="m7 11 5 5 5-5"/>
+        <path d="M5 21h14"/>
+      </svg>
+    </span>
+    <h3>Withdraw</h3>
+    <p>Withdrawal options</p>
+  </a>
+
+  <a href="cards.html" class="card action-tile">
+    <span class="tile-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 10h18"/>
+        <path d="M7 15h4"/>
+      </svg>
+    </span>
+    <h3>My Cards</h3>
+    <p>View card details</p>
+  </a>
+
+  <a href="support.html" class="card action-tile">
+    <span class="tile-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 13v-2a8 8 0 0 1 16 0v2"/>
+    <rect x="3" y="12" width="4" height="7" rx="2"/>
+    <rect x="17" y="12" width="4" height="7" rx="2"/>
+    <path d="M17 19a5 5 0 0 1-5 3h-1"/>
+  </svg>
+</span>
+    <h3>Customer Support</h3>
+    <p>Get assistance</p>
+  </a>
+</section>
+
+<style>
+  .action-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .action-tile {
+    min-height: 180px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 16px;
+    padding: 18px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .action-tile:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  }
+
+  .action-tile .tile-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e6f3ec;
+    color: #087443;
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+
+  .action-tile h3 {
+    margin: 0 0 8px;
+  }
+
+  .action-tile p {
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    .action-tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
+<section class="transactions">
+  <h3>Recent Transactions</h3>
+
+  <div id="recentTransactions">
+    <p>Loading transactions...</p>
+  </div>
+</section>
+
+</section>
+<a href="transactions.html" class="view-transactions">
+  View All Transactions →
+</a>
+  </main>
+  <script>
+    let balanceVisible = true;
+  
+    
+function toggleBalance() {
+  const balance = document.getElementById("balanceAmount");
+  const button = document.getElementById("balanceToggle");
+  const icon = document.getElementById("balanceEyeIcon");
+
+  if (balanceVisible) {
+    balance.textContent = "••••••••••";
+    balanceVisible = false;
+
+    icon.innerHTML = `
+      <path d="M3 3l18 18"/>
+      <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+      <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a14 14 0 0 1-3 3.8"/>
+      <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/>
+    `;
+
+    button.setAttribute("aria-label", "Show balance");
+  } else {
+    balance.textContent = window.currentFormattedBalance || "$147,262.57";
+    balanceVisible = true;
+
+    icon.innerHTML = `
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    `;
+
+    button.setAttribute("aria-label", "Hide balance");
+  }
+}
+
+    function showNotification() {
+  const popup = document.getElementById("notificationPopup");
+
+  popup.style.display =
+    popup.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", function(event) {
+  const popup = document.getElementById("notificationPopup");
+  const bell = event.target.closest('button[title="Notifications"]');
+
+  if (!popup.contains(event.target) && !bell) {
+    popup.style.display = "none";
+  }
+});
+  </script>
+  <script>
+    if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
+      window.location.replace("login.html");
+    }
+  </script>
+
+  
+</body>
+</html>
