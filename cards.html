@@ -40,14 +40,16 @@ h1 {
 }
 
 .card {
-  background: linear-gradient(135deg, #087b49, #06452f);
-  color: white;
-  border-radius: 18px;
+  background: linear-gradient(135deg, #06452f 0%, #087b49 48%, #032f22 100%);
+  color: #fff;
+  border-radius: 20px;
   padding: 30px;
   max-width: 430px;
   min-height: 245px;
-  box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
   position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(218, 190, 116, 0.5);
 }
 
 .card-top {
@@ -65,20 +67,27 @@ h1 {
 .card-type {
   font-size: 13px;
   letter-spacing: 2px;
+  color: #e4cf91;
+  font-weight: bold;
 }
 
 .chip {
   width: 45px;
   height: 34px;
-  background: #d8c78c;
+  background: linear-gradient(135deg, #f5e3a5, #b89545);
   border-radius: 7px;
   margin-top: 25px;
+  border: 1px solid #e8d49b;
 }
 
 .card-number {
   font-size: 21px;
   letter-spacing: 3px;
   margin-top: 25px;
+  color: #f3e5bd;
+letter-spacing: 3px;
+font-size: 21px;
+font-weight: 600;
 }
 
 .card-bottom {
@@ -91,6 +100,10 @@ h1 {
   font-size: 10px;
   opacity: 0.8;
   margin-bottom: 6px;
+  color: #d8c58e;
+font-size: 11px;
+letter-spacing: 1.5px;
+text-transform: uppercase;
 }
 
 .card-value {
@@ -174,7 +187,6 @@ h1 {
       <div class="bank-name">VALEY PEOPLES BANK</div>
       <div class="card-type">DEBIT</div>
     </div>
-
     <div class="chip"></div>
 
     <div class="card-number">
@@ -184,7 +196,7 @@ h1 {
     <div class="card-bottom">
       <div>
         <div class="card-label">CARDHOLDER</div>
-        <div class="card-value">DORA WERNER</div>
+        <div class="card-value" id="cardholderName">Loading...</div>
       </div>
 
       <div>
@@ -201,7 +213,7 @@ h1 {
 
     <div class="detail-row">
       <span class="detail-label">Cardholder</span>
-      <span class="detail-value">Dora Werner</span>
+      <span class="detail-value" id="cardholderDetail">Loading...</span>
     </div>
 
     <div class="detail-row">
@@ -221,7 +233,7 @@ h1 {
 
     <div class="detail-row">
       <span class="detail-label">Status</span>
-      <span class="detail-value status" id="cardStatus">Active</span>
+      <span class="detail-value status" id="cardStatus">Deactivated</span>
     </div>
 
   </div>
@@ -284,6 +296,32 @@ document.getElementById("reportLost").onclick = function() {
 <script>
   if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
     window.location.replace("login.html");
+  }
+</script>
+<script type="module">
+  import { supabase } from "./supabase.js";
+
+  async function loadCardholder() {
+    const { data, error } = await supabase
+      .from("vpb_profiles")
+      .select("display_name")
+      .eq("is_active", true)
+      .limit(1);
+
+    if (error || !data || data.length === 0) {
+      document.getElementById("cardholderName").textContent = "Unavailable";
+      document.getElementById("cardholderDetail").textContent = "Unavailable";
+      return;
+    }
+
+    const name = data[0].display_name.toUpperCase();
+
+    document.getElementById("cardholderName").textContent = name;
+    document.getElementById("cardholderDetail").textContent = data[0].display_name;
+  }
+
+  if (sessionStorage.getItem("vpbLoggedIn") === "true") {
+    loadCardholder();
   }
 </script>
 </body>

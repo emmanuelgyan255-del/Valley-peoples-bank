@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,14 +25,23 @@ header {
   padding: 22px 7%;
 }
 
-header h2 {
-  letter-spacing: 1px;
-}
+header h2 { letter-spacing: 1px; }
 
 .container {
   max-width: 1050px;
   margin: 40px auto;
   padding: 0 20px;
+}
+
+{
+  background: #fff4d6;
+  color: #74520a;
+  border: 1px solid #ead69c;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  font-weight: bold;
 }
 
 .top {
@@ -89,6 +99,26 @@ header h2 {
   color: #075c3b;
 }
 
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.filter {
+  border: 1px solid #dce5df;
+  background: white;
+  color: #075c3b;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter.active {
+  background: #075c3b;
+  color: white;
+}
+
 .transaction {
   display: flex;
   align-items: center;
@@ -96,21 +126,20 @@ header h2 {
   gap: 15px;
   padding: 18px 5px;
   border-bottom: 1px solid #edf1ee;
-}
-
-.transaction:last-child {
-  border-bottom: none;
+  cursor: pointer;
 }
 
 .left {
   display: flex;
   align-items: center;
   gap: 13px;
+  min-width: 0;
 }
 
 .icon {
   width: 43px;
   height: 43px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #e7f3ec;
   color: #087b49;
@@ -123,6 +152,7 @@ header h2 {
 .details h4 {
   font-size: 14px;
   margin-bottom: 6px;
+  overflow-wrap: anywhere;
 }
 
 .details p {
@@ -132,6 +162,7 @@ header h2 {
 
 .right {
   text-align: right;
+  flex-shrink: 0;
 }
 
 .amount {
@@ -140,13 +171,8 @@ header h2 {
   margin-bottom: 6px;
 }
 
-.credit {
-  color: #087b49;
-}
-
-.debit {
-  color: #bd4545;
-}
+.credit { color: #087b49; }
+.debit { color: #bd4545; }
 
 .status {
   font-size: 11px;
@@ -164,37 +190,13 @@ header h2 {
   font-weight: bold;
 }
 
-@media(max-width: 550px) {
-  .container {
-    margin-top: 25px;
-  }
-
-  .history {
-    padding: 15px;
-  }
-
-  .transaction {
-    gap: 8px;
-  }
-
-  .left {
-    gap: 8px;
-  }
-
-  .icon {
-    width: 36px;
-    height: 36px;
-    font-size: 17px;
-  }
-
-  .details h4 {
-    font-size: 12px;
-  }
-
-  .amount {
-    font-size: 12px;
-  }
+.message {
+  display: none;
+  padding: 18px 5px;
+  color: #89938d;
+  font-size: 14px;
 }
+
 .modal {
   display: none;
   position: fixed;
@@ -230,9 +232,7 @@ header h2 {
   font-size: 14px;
 }
 
-.modal-detail span {
-  color: #89938d;
-}
+.modal-detail span { color: #89938d; }
 
 .modal-detail strong {
   text-align: right;
@@ -247,6 +247,20 @@ header h2 {
   color: #68756e;
   cursor: pointer;
 }
+
+@media(max-width: 550px) {
+  .container { margin-top: 25px; }
+  .history { padding: 15px; }
+  .transaction { gap: 8px; }
+  .left { gap: 8px; }
+  .icon {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+  .details h4 { font-size: 12px; }
+  .amount { font-size: 12px; }
+}
 </style>
 </head>
 
@@ -258,6 +272,8 @@ header h2 {
 
 <div class="container">
 
+
+
   <div class="top">
     <div>
       <h1>Transaction History</h1>
@@ -267,7 +283,7 @@ header h2 {
 
   <div class="summary">
     <p>Account Holder</p>
-    <h2>Dora Werner</h2>
+    <h2 id="accountHolderName">Loading...</h2>
   </div>
 
   <input
@@ -279,114 +295,22 @@ header h2 {
 
   <div class="history">
     <h3>Recent Transactions</h3>
+
     <div class="filters">
       <button class="filter active" data-filter="all">All</button>
       <button class="filter" data-filter="received">Received</button>
       <button class="filter" data-filter="sent">Sent</button>
-
-    </div>
-    <div class="transaction clickable" onclick="showTransaction(this)">
-      <div class="left">
-        <div class="icon">↓</div>
-        <div class="details">
-          <h4>Received from Hans Werner Bukowski</h4>
-          <p>Oct 8, 2026 · Money received</p>
-        </div>
-      </div>
-      <div class="right">
-        <div class="amount credit">+$820.00</div>
-        <span class="status">Completed</span>
-      </div>
     </div>
 
-    <div class="transaction clickable" onclick="showTransaction(this)">
-      <div class="left">
-        <div class="icon">↑</div>
-        <div class="details">
-          <h4>Sent to Tamara Tierdeman</h4>
-          <p>Oct 6, 2026 · Money sent</p>
-        </div>
-      </div>
-      <div class="right">
-        <div class="amount debit">-$360.00</div>
-        <span class="status">Completed</span>
-      </div>
-    </div>
+    <div id="transactionList"></div>
 
-    <div class="transaction clickable" onclick="showTransaction(this)">
-      <div class="left">
-        <div class="icon">🛒</div>
-        <div class="details">
-          <h4>Online Purchase – Amazon</h4>
-          <p>Oct 5, 2026 · Online payment</p>
-        </div>
-      </div>
-      <div class="right">
-        <div class="amount debit">-$145.00</div>
-        <span class="status">Completed</span>
-      </div>
-    </div>
-
-    <div class="transaction clickable" onclick="showTransaction(this)">
-      <div class="left">
-        <div class="icon">↓</div>
-        <div class="details">
-          <h4>Received from Michael Hobbs</h4>
-          <p>Oct 5, 2026 · Money received</p>
-        </div>
-      </div>
-      <div class="right">
-        <div class="amount credit">+$2,450.00</div>
-        <span class="status">Completed</span>
-      </div>
-    </div>
-
-    <div class="transaction clickable" onclick="showTransaction(this)">
-      <div class="left">
-        <div class="icon">🛍</div>
-        <div class="details">
-          <h4>Grocery Payment</h4>
-          <p>Oct 3, 2026 · Purchase</p>
-        </div>
-      </div>
-      <div class="right">
-        <div class="amount debit">-$218.50</div>
-        <span class="status">Completed</span>
-      </div>
-    </div>
-
-    <div class="transaction clickable" onclick="showTransaction(this)">
-      <div class="left">
-        <div class="icon">↓</div>
-        <div class="details">
-          <h4>Workers' compensation</h4>
-          <p>Oct 2, 2026 · Money received</p>
-        </div>
-      </div>
-      <div class="right">
-        <div class="amount credit">+$1,800.00</div>
-        <span class="status">Completed</span>
-      </div>
-    </div>
-
-    <div class="transaction clickable" onclick="showTransaction(this)">
-      <div class="left">
-        <div class="icon">⚡</div>
-        <div class="details">
-          <h4>Utility Bill Payment</h4>
-          <p>Oct 1, 2026 · Bill payment</p>
-        </div>
-      </div>
-      <div class="right">
-        <div class="amount debit">-$96.75</div>
-        <span class="status">Completed</span>
-      </div>
-    </div>
-
-    <p id="noResults" style="display:none; padding:20px 0; color:#89938d;">
+    <p id="noResults" class="message">
       No matching transactions found.
     </p>
 
+    <p id="loadingMessage" class="message" style="display:block;">
+      Loading transactions...
+    </p>
   </div>
 
   <a class="back" href="dashboard.html">← Back to Dashboard</a>
@@ -421,89 +345,207 @@ header h2 {
 
     <div class="modal-detail">
       <span>Status</span>
-      <strong>Completed</strong>
+      <strong>completed</strong>
     </div>
   </div>
 </div>
 
-<script>
-  const search = document.getElementById("search");
-  const transactions = document.querySelectorAll(".transaction");
-  const filters = document.querySelectorAll(".filter");
-  const noResults = document.getElementById("noResults");
+<script type="module">
+import { supabase } from "./supabase.js";
 
-  const modal = document.getElementById("transactionModal");
-  const closeModal = document.getElementById("closeModal");
+const search = document.getElementById("search");
+const transactionList = document.getElementById("transactionList");
+const filters = document.querySelectorAll(".filter");
+const noResults = document.getElementById("noResults");
+const loadingMessage = document.getElementById("loadingMessage");
 
-  let currentFilter = "all";
+const modal = document.getElementById("transactionModal");
+const closeModal = document.getElementById("closeModal");
 
-  function showTransaction(item) {
-    const description = item.querySelector(".details h4").textContent;
-    const date = item.querySelector(".details p").textContent;
-    const amount = item.querySelector(".amount").textContent;
-    const type = amount.startsWith("+") ? "Money Received" : "Money Sent";
+let allTransactions = [];
+let currentFilter = "all";
+let currency = "USD";
 
-    document.getElementById("detailDescription").textContent = description;
-    document.getElementById("detailDate").textContent = date;
-    document.getElementById("detailAmount").textContent = amount;
-    document.getElementById("detailType").textContent = type;
+function formatAmount(amount, type) {
+  const formatted = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: currency
+  }).format(Number(amount));
 
-    modal.style.display = "flex";
-  }
+  return type === "received" ? "+" + formatted : "-" + formatted;
+}
 
-  closeModal.addEventListener("click", function() {
-    modal.style.display = "none";
+function formatDate(dateValue) {
+  return new Date(dateValue).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function showTransaction(transaction) {
+  document.getElementById("detailDescription").textContent =
+    transaction.description;
+
+  document.getElementById("detailDate").textContent =
+    formatDate(transaction.transaction_date);
+
+  document.getElementById("detailAmount").textContent =
+    formatAmount(transaction.amount, transaction.transaction_type);
+
+  document.getElementById("detailType").textContent =
+    transaction.transaction_type === "received"
+      ? "Money Received"
+      : "Money Sent";
+
+  modal.style.display = "flex";
+}
+
+function renderTransactions() {
+  transactionList.innerHTML = "";
+
+  const query = search.value.toLowerCase().trim();
+
+  const filtered = allTransactions.filter(transaction => {
+    const matchesSearch =
+      transaction.description.toLowerCase().includes(query);
+
+    const matchesFilter =
+      currentFilter === "all" ||
+      transaction.transaction_type === currentFilter;
+
+    return matchesSearch && matchesFilter;
   });
 
-  modal.addEventListener("click", function(event) {
-    if (event.target === modal) {
-      modal.style.display = "none";
-    }
+  filtered.forEach(transaction => {
+    const received = transaction.transaction_type === "received";
+
+    const row = document.createElement("div");
+    row.className = "transaction";
+
+    const left = document.createElement("div");
+    left.className = "left";
+
+    const icon = document.createElement("div");
+    icon.className = "icon";
+    icon.textContent = received ? "↓" : "↑";
+
+    const details = document.createElement("div");
+    details.className = "details";
+
+    const description = document.createElement("h4");
+    description.textContent = transaction.description;
+
+    const date = document.createElement("p");
+    date.textContent = formatDate(transaction.transaction_date);
+
+    details.append(description, date);
+    left.append(icon, details);
+
+    const right = document.createElement("div");
+    right.className = "right";
+
+    const amount = document.createElement("div");
+    amount.className = "amount " + (received ? "credit" : "debit");
+    amount.textContent = formatAmount(
+      transaction.amount,
+      transaction.transaction_type
+    );
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = "completed";
+
+    right.append(amount, status);
+    row.append(left, right);
+
+    row.addEventListener("click", () => showTransaction(transaction));
+
+    transactionList.appendChild(row);
   });
 
-  function filterTransactions() {
-    const query = search.value.toLowerCase();
-    let visible = 0;
+  noResults.style.display = filtered.length === 0 ? "block" : "none";
+}
 
-    transactions.forEach(function(item) {
-      const amount = item.querySelector(".amount");
-      const isReceived = amount.classList.contains("credit");
-      const matchesSearch = item.textContent.toLowerCase().includes(query);
-
-      const matchesFilter =
-        currentFilter === "all" ||
-        (currentFilter === "received" && isReceived) ||
-        (currentFilter === "sent" && !isReceived);
-
-      const show = matchesSearch && matchesFilter;
-
-      item.style.display = show ? "flex" : "none";
-
-      if (show) visible++;
-    });
-
-    noResults.style.display = visible === 0 ? "block" : "none";
-  }
-
-  search.addEventListener("input", filterTransactions);
-
-  filters.forEach(function(button) {
-    button.addEventListener("click", function() {
-      currentFilter = this.dataset.filter;
-
-      filters.forEach(function(filter) {
-        filter.classList.remove("active");
-      });
-
-      this.classList.add("active");
-      filterTransactions();
-    });
-  });
-</script>
-<script>
+async function loadTransactions() {
   if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
     window.location.replace("login.html");
+    return;
   }
+
+  loadingMessage.style.display = "block";
+  loadingMessage.textContent = "Loading transactions...";
+
+  const { data: profiles, error: profileError } = await supabase
+    .from("vpb_profiles")
+    .select("id, display_name, currency")
+    .eq("is_active", true)
+    .limit(1);
+
+  if (profileError) {
+    loadingMessage.textContent =
+      "Could not load the profile: " + profileError.message;
+    return;
+  }
+
+  if (!profiles || profiles.length === 0) {
+    loadingMessage.textContent = "No active profile was found.";
+    return;
+  }
+
+  const profile = profiles[0];
+
+  document.getElementById("accountHolderName").textContent =
+    profile.display_name;
+
+  currency = profile.currency || "USD";
+
+  const { data: transactions, error: transactionError } = await supabase
+    .from("vpb_transactions")
+    .select("id, description, amount, transaction_date, transaction_type")
+    .eq("profile_id", profile.id)
+    .order("transaction_date", { ascending: false });
+
+  if (transactionError) {
+    loadingMessage.textContent =
+      "Could not load transactions: " + transactionError.message;
+    return;
+  }
+
+  allTransactions = (transactions || []).map(transaction => ({
+    ...transaction,
+    transaction_type: transaction.transaction_type || "sent"
+  }));
+
+  loadingMessage.style.display = "none";
+  renderTransactions();
+}
+
+search.addEventListener("input", renderTransactions);
+
+filters.forEach(button => {
+  button.addEventListener("click", function() {
+    currentFilter = this.dataset.filter;
+
+    filters.forEach(filter => filter.classList.remove("active"));
+    this.classList.add("active");
+
+    renderTransactions();
+  });
+});
+
+closeModal.addEventListener("click", () => {
+  modal.style.display = "none";
+});
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+});
+
+loadTransactions();
 </script>
+
 </body>
 </html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,6 +24,16 @@
     header h2 { margin: 0; font-size: 20px; }
     header a { color: white; text-decoration: none; }
     main { max-width: 650px; margin: 40px auto; padding: 0 20px; }
+    .demo-notice {
+      background: #fff4d6;
+      color: #74520a;
+      border: 1px solid #ead69c;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
     .panel {
       background: white;
       padding: 30px;
@@ -79,6 +90,7 @@
 </header>
 
 <main>
+
   <div class="panel">
     <h1>Withdraw Funds</h1>
     <p>Enter the withdrawal details below.</p>
@@ -89,9 +101,11 @@
         <option value="">Select withdrawal method</option>
         <option>Bank Transfer</option>
         <option>Cash Withdrawal</option>
+        <option>ATM Withdrawal</option>
+        <option>Crypto Purchase</option>
       </select>
 
-      <label for="amount">Withdrawal Amount (USD)</label>
+      <label for="amount">Withdrawal Amount (<span id="currencyLabel">USD</span>)</label>
       <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
 
       <label for="reference">Withdrawal Reference</label>
@@ -106,19 +120,41 @@
   </div>
 </main>
 
-<script>
+<script type="module">
+  import { supabase } from "./supabase.js";
+
+  if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
+    window.location.replace("login.html");
+  } else {
+    loadCurrency();
+  }
+
+  async function loadCurrency() {
+    const { data, error } = await supabase
+      .from("vpb_profiles")
+      .select("currency")
+      .eq("is_active", true)
+      .limit(1);
+
+    if (error || !data || data.length === 0) {
+      document.getElementById("currencyLabel").textContent =
+        "Unavailable";
+      return;
+    }
+
+    document.getElementById("currencyLabel").textContent =
+      data[0].currency;
+  }
+
   document.getElementById("withdrawForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
     const message = document.getElementById("message");
     message.style.display = "block";
-    message.innerHTML = "<strong>Account pending, contact customer.</strong>";
+    message.textContent =
+      "Account pending review, please contact customer or visit the nearest branch.";
   });
 </script>
-<script>
-  if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
-    window.location.replace("login.html");
-  }
-</script>
+
 </body>
 </html>

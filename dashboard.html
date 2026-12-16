@@ -149,51 +149,90 @@
     Your account is currently pending review.
     Please contact Customer Support for further assistance.
   </p>
+  
 </div>
 
 <section class="welcome">
-  <h1>Welcome, Dora</h1>
+  <h1>Welcome, <span id="welcomeName">Loading...</span></h1>
   <p>Here's an overview of your account.</p>
 </section>
 
 <section class="balance">
   <p>Current Balance</p>
 
-  <div style="display:flex; align-items:center; gap:12px;">
-    <h2 id="balanceAmount" style="margin:0;">$147,262.57</h2>
+  
+<div style="display:flex; align-items:center; gap:12px;">
+  <h2 id="balanceAmount" style="margin:0;">Loading...</h2>
 
-    <button
-      type="button"
-      onclick="toggleBalance()"
-      title="Hide or show balance"
-      style="border:none; background:transparent; cursor:pointer; font-size:22px; color:inherit;"
-    >👁</button>
-  </div>
+  <button
+    id="balanceToggle"
+    type="button"
+    onclick="toggleBalance()"
+    title="Hide or show balance"
+    aria-label="Hide balance"
+    style="border:none; background:transparent; cursor:pointer; padding:4px; color:inherit;"
+  >
+    <svg id="balanceEyeIcon" xmlns="http://www.w3.org/2000/svg"
+      width="23" height="23" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </button>
+</div>
 
-  <p style="margin-top:15px;">Account Holder: Dora Werner</p>
+
+  <p style="margin-top:15px;">
+    Account Holder: <span id="accountHolderName">Loading...</span>
+  </p>
 </section>
 
    <section class="cards action-tiles">
   <a href="./Send-money.html" class="card action-tile">
-    <span class="tile-icon">↗</span>
+    <span class="tile-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 17 17 7"/>
+        <path d="M7 7h10v10"/>
+      </svg>
+    </span>
     <h3>Send Money</h3>
     <p>Transfer options</p>
   </a>
 
   <a href="withdraw.html" class="card action-tile">
-    <span class="tile-icon">↓</span>
+    <span class="tile-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v13"/>
+        <path d="m7 11 5 5 5-5"/>
+        <path d="M5 21h14"/>
+      </svg>
+    </span>
     <h3>Withdraw</h3>
     <p>Withdrawal options</p>
   </a>
 
   <a href="cards.html" class="card action-tile">
-    <span class="tile-icon">▣</span>
+    <span class="tile-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 10h18"/>
+        <path d="M7 15h4"/>
+      </svg>
+    </span>
     <h3>My Cards</h3>
     <p>View card details</p>
   </a>
 
   <a href="support.html" class="card action-tile">
-    <span class="tile-icon">✉</span>
+    <span class="tile-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 13v-2a8 8 0 0 1 16 0v2"/>
+    <rect x="3" y="12" width="4" height="7" rx="2"/>
+    <rect x="17" y="12" width="4" height="7" rx="2"/>
+    <path d="M17 19a5 5 0 0 1-5 3h-1"/>
+  </svg>
+</span>
     <h3>Customer Support</h3>
     <p>Get assistance</p>
   </a>
@@ -253,85 +292,13 @@
     }
   }
 </style>
-    <section class="transactions">
-      <h3>Recent Transactions</h3>
+<section class="transactions">
+  <h3>Recent Transactions</h3>
 
-<div class="transaction">
-  <div class="transaction-info">
-    <span class="transaction-icon">↓</span>
-    <div>
-      <strong>Received from Hans Werner Bukowski</strong>
-      <p>October 8, 2026</p>
-    </div>
+  <div id="recentTransactions">
+    <p>Loading transactions...</p>
   </div>
-  <strong class="received">+$820.00</strong>
-</div>
-
-<div class="transaction">
-  <div class="transaction-info">
-    <span class="transaction-icon">↑</span>
-    <div>
-      <strong>Sent to Tamara Tierdeman</strong>
-      <p>October 6, 2026</p>
-    </div>
-  </div>
-  <strong class="sent">-$360.00</strong>
-</div>
-
-<div class="transaction">
-  <div class="transaction-info">
-    <span class="transaction-icon">🛒</span>
-    <div>
-      <strong>Online Purchase – Amazon</strong>
-      <p>October 5, 2026</p>
-    </div>
-  </div>
-  <strong class="sent">-$145.00</strong>
-</div>
-
-<div class="transaction">
-  <div class="transaction-info">
-    <span class="transaction-icon">↓</span>
-    <div>
-      <strong>Received from Michael Hobbs</strong>
-      <p>October 5, 2026</p>
-    </div>
-  </div>
-  <strong class="received">+$2,450.00</strong>
-</div>
-
-<div class="transaction">
-  <div class="transaction-info">
-    <span class="transaction-icon">🛍️</span>
-    <div>
-      <strong>Grocery Payment</strong>
-      <p>October 3, 2026</p>
-    </div>
-  </div>
-  <strong class="sent">-$218.50</strong>
-</div>
-
-<div class="transaction">
-  <div class="transaction-info">
-    <span class="transaction-icon">↓</span>
-    <div>
-      <strong>Workers' compensation</strong>
-      <p>October 2, 2026</p>
-    </div>
-  </div>
-  <strong class="received">+$1,800.00</strong>
-</div>
-
-<div class="transaction">
-  <div class="transaction-info">
-    <span class="transaction-icon">⚡</span>
-    <div>
-      <strong>Utility Bill Payment</strong>
-      <p>October 1, 2026</p>
-    </div>
-  </div>
-  <strong class="sent">-$96.75</strong>
-</div>
+</section>
 
 </section>
 <a href="transactions.html" class="view-transactions">
@@ -341,17 +308,37 @@
   <script>
     let balanceVisible = true;
   
-    function toggleBalance() {
-      const balance = document.getElementById("balanceAmount");
-  
-      if (balanceVisible) {
-        balance.textContent = "••••••••••";
-        balanceVisible = false;
-      } else {
-        balance.textContent = "$147,262.57";
-        balanceVisible = true;
-      }
-    }
+    
+function toggleBalance() {
+  const balance = document.getElementById("balanceAmount");
+  const button = document.getElementById("balanceToggle");
+  const icon = document.getElementById("balanceEyeIcon");
+
+  if (balanceVisible) {
+    balance.textContent = "••••••••••";
+    balanceVisible = false;
+
+    icon.innerHTML = `
+      <path d="M3 3l18 18"/>
+      <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+      <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a14 14 0 0 1-3 3.8"/>
+      <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/>
+    `;
+
+    button.setAttribute("aria-label", "Show balance");
+  } else {
+    balance.textContent = window.currentFormattedBalance || "$147,262.57";
+    balanceVisible = true;
+
+    icon.innerHTML = `
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    `;
+
+    button.setAttribute("aria-label", "Hide balance");
+  }
+}
+
     function showNotification() {
   const popup = document.getElementById("notificationPopup");
 
@@ -373,5 +360,116 @@ document.addEventListener("click", function(event) {
       window.location.replace("login.html");
     }
   </script>
+
+<script type="module">
+  import { supabase } from "./supabase.js";
+  
+  async function loadDashboard() {
+    if (sessionStorage.getItem("vpbLoggedIn") !== "true") {
+      window.location.replace("login.html");
+      return;
+    }
+  
+    const { data: profiles, error: profileError } = await supabase
+      .from("vpb_profiles")
+      .select("id, display_name, balance, currency")
+      .eq("is_active", true)
+      .limit(1);
+  
+    if (profileError || !profiles || profiles.length === 0) {
+      document.getElementById("accountHolderName").textContent =
+        "Unable to load profile";
+      document.getElementById("recentTransactions").textContent =
+        "Could not load demo profile: " + (profileError?.message || "No active profile");
+      return;
+    }
+  
+    const profile = profiles[0];
+    const firstName = profile.display_name.split(" ")[0];
+  
+    const formattedBalance = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: profile.currency
+    }).format(Number(profile.balance));
+  
+    document.getElementById("welcomeName").textContent = firstName;
+    document.getElementById("accountHolderName").textContent = profile.display_name;
+    document.getElementById("balanceAmount").textContent = formattedBalance;
+  
+    window.currentFormattedBalance = formattedBalance;
+  
+    const { data: transactions, error: transactionError } = await supabase
+      .from("vpb_transactions")
+      .select("description, amount, transaction_date, transaction_type")
+      .eq("profile_id", profile.id)
+      .order("transaction_date", { ascending: false })
+      .limit(7);
+  
+    const container = document.getElementById("recentTransactions");
+    container.innerHTML = "";
+  
+    if (transactionError) {
+      container.textContent =
+        "Could not load demo transactions: " + transactionError.message;
+      return;
+    }
+  
+    if (!transactions || transactions.length === 0) {
+      container.textContent = "No demo transactions available.";
+      return;
+    }
+  
+    transactions.forEach(transaction => {
+      const received = transaction.transaction_type === "received";
+  
+      const row = document.createElement("div");
+      row.className = "transaction";
+  
+      const info = document.createElement("div");
+      info.className = "transaction-info";
+      info.style.display = "flex";
+      info.style.alignItems = "center";
+      info.style.gap = "12px";
+  
+      const icon = document.createElement("span");
+      icon.className = "transaction-icon";
+      icon.textContent = received ? "↓" : "↑";
+  
+      const details = document.createElement("div");
+  
+      const description = document.createElement("strong");
+      description.textContent = transaction.description;
+  
+      const date = document.createElement("p");
+      date.textContent = new Date(transaction.transaction_date)
+        .toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+  
+      details.append(description, date);
+      info.append(icon, details);
+  
+      const amount = document.createElement("strong");
+      amount.className = received ? "received" : "sent";
+  
+      const formattedAmount = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: profile.currency
+      }).format(Number(transaction.amount));
+  
+      amount.textContent = received
+        ? "+" + formattedAmount
+        : "-" + formattedAmount;
+  
+      row.append(info, amount);
+      container.appendChild(row);
+    });
+  }
+  
+  loadDashboard();
+  </script>
+  
 </body>
 </html>
