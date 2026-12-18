@@ -130,6 +130,7 @@ async function loadProfiles() {
 }
 
 // LOAD PROFILE 1 TRANSACTIONS
+
 async function loadProfile1Transactions() {
   profile1Transactions.innerHTML = "";
   profile1TransactionMessage.textContent = "";
@@ -177,26 +178,59 @@ async function loadProfile1Transactions() {
       <label>Date</label>
       <input type="date" class="p1-date">
 
-      <button type="button" class="p1-save" style="margin-top:12px;">
-        Save Changes
-      </button>
+      <label>Status</label>
+      <input type="text" class="p1-status"
+        placeholder="Enter transaction status">
 
-      <p class="p1-message"></p>
+      <label>Recipient's Name</label>
+      <input type="text" class="p1-recipient">
+
+      <label>Recipient's Account Number</label>
+      <input type="text" class="p1-recipient-account">
+
+      <label>Receiving Bank</label>
+      <input type="text" class="p1-recipient-bank">
+
+      <button type="button" class="p1-save" style="margin-top:12px;">
+      Save Changes
+    </button>
+    
+    <button type="button" class="p1-delete"
+      style="margin-top:12px; background:#a43c3c; color:white;">
+      Delete Transaction
+    </button>
+    
+    <p class="p1-message"></p>
     `;
 
     const description = row.querySelector(".p1-description");
     const amount = row.querySelector(".p1-amount");
     const type = row.querySelector(".p1-type");
     const date = row.querySelector(".p1-date");
+    const status = row.querySelector(".p1-status");
+    const recipient = row.querySelector(".p1-recipient");
+    const recipientAccount = row.querySelector(".p1-recipient-account");
+    const recipientBank = row.querySelector(".p1-recipient-bank");
     const saveButton = row.querySelector(".p1-save");
-    const message = row.querySelector(".p1-message");
+const deleteButton = row.querySelector(".p1-delete");
+const message = row.querySelector(".p1-message");
+
+if ((transaction.status || "").trim().toUpperCase() === "COMPLETED") {
+  deleteButton.hidden = true;
+}
 
     description.value = transaction.description || "";
     amount.value = transaction.amount;
     type.value = transaction.transaction_type || "sent";
+
     date.value = transaction.transaction_date
       ? transaction.transaction_date.slice(0, 10)
       : "";
+
+    status.value = transaction.status || "";
+    recipient.value = transaction.recipient_name || "";
+    recipientAccount.value = transaction.recipient_account || "";
+    recipientBank.value = transaction.recipient_bank || "";
 
     saveButton.addEventListener("click", async function() {
       if (
@@ -219,7 +253,11 @@ async function loadProfile1Transactions() {
           description: description.value.trim(),
           amount: Number(amount.value),
           transaction_type: type.value,
-          transaction_date: new Date(date.value + "T12:00:00").toISOString()
+          transaction_date: new Date(date.value + "T12:00:00").toISOString(),
+          status: status.value.trim() || null,
+          recipient_name: recipient.value.trim() || null,
+          recipient_account: recipientAccount.value.trim() || null,
+          recipient_bank: recipientBank.value.trim() || null
         })
         .eq("id", transaction.id)
         .eq("profile_id", profile1Id);
@@ -231,13 +269,37 @@ async function loadProfile1Transactions() {
         return;
       }
 
-      message.textContent = "transaction updated successfully.";
+      message.textContent = "Transaction updated successfully.";
       message.style.color = "#075c3b";
+    });
+    deleteButton.addEventListener("click", async function() {
+      if (!confirm("Are you sure you want to delete this transaction?")) {
+        return;
+      }
+    
+      deleteButton.disabled = true;
+      message.textContent = "Deleting...";
+    
+      const { error } = await supabase
+        .from("vpb_transactions")
+        .delete()
+        .eq("id", transaction.id)
+        .eq("profile_id", profile1Id);
+    
+      deleteButton.disabled = false;
+    
+      if (error) {
+        message.textContent = "Delete failed: " + error.message;
+        return;
+      }
+    
+      row.remove();
     });
 
     profile1Transactions.appendChild(row);
   });
 }
+
 // LOAD PROFILE 2 TRANSACTIONS
 async function loadAdditionalTransactions() {
   extraTransactions.innerHTML = "";

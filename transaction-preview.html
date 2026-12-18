@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Transfer | Valey Peoples Bank</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f3f6f4;
+  color: #26352e;
+  padding: 30px 15px;
+}
+
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.header h2 {
+  color: #075c3b;
+  margin-bottom: 8px;
+}
+
+.demo-notice {
+  background: #fff4df;
+  color: #805400;
+  border: 1px solid #f0d59b;
+  padding: 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+.section-title {
+  font-size: 15px;
+  color: #075c3b;
+  margin: 23px 0 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e5ebe7;
+}
+
+.detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 0;
+  border-bottom: 1px solid #f0f2f0;
+  font-size: 14px;
+}
+
+.detail span:first-child {
+  color: #718078;
+}
+
+.detail strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.amount {
+  background: #f2f8f4;
+  border-radius: 8px;
+  padding: 18px;
+  margin-top: 22px;
+  text-align: center;
+}
+
+.amount p {
+  color: #718078;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.amount strong {
+  color: #075c3b;
+  font-size: 28px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.back {
+  background: #e9eeeb;
+  color: #34443b;
+}
+
+.confirm {
+  background: #087346;
+  color: white;
+}
+
+.confirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#message {
+  display: none;
+  margin-top: 18px;
+  padding: 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media(max-width: 500px) {
+  .container {
+    padding: 22px 17px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h2>Review Transfer</h2>
+    <p>Please check the details before confirming.</p>
+  </div>
+
+
+  <h3 class="section-title">Sender Details</h3>
+
+  <div class="detail">
+    <span>Account Name</span>
+    <strong id="senderName">Loading...</strong>
+  </div>
+
+  <div class="detail">
+    <span>Account Number</span>
+    <strong id="senderAccount">Loading...</strong>
+  </div>
+
+  <h3 class="section-title">Recipient Details</h3>
+
+  <div class="detail">
+    <span>Recipient Name</span>
+    <strong id="recipientName">-</strong>
+  </div>
+
+  <div class="detail">
+    <span>Recipient Account</span>
+    <strong id="recipientAccount">-</strong>
+  </div>
+
+  <div class="detail">
+    <span>Receiving Bank</span>
+    <strong id="recipientBank">-</strong>
+  </div>
+
+  <h3 class="section-title">Transfer Information</h3>
+
+  <div class="detail">
+    <span>Description</span>
+    <strong id="description">-</strong>
+  </div>
+
+  <div class="detail">
+    <span>Transaction Date</span>
+    <strong id="transactionDate">-</strong>
+  </div>
+
+  <div class="amount">
+    <p>Transfer Amount</p>
+    <strong id="transferAmount">Loading...</strong>
+  </div>
+
+  <div id="message"></div>
+
+  <div class="buttons">
+    <button class="back" id="backButton" type="button">
+      Go Back
+    </button>
+
+    <button class="confirm" id="confirmButton" type="button">
+      Confirm Transfer
+    </button>
+  </div>
+
+</div>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const message = document.getElementById("message");
+const confirmButton = document.getElementById("confirmButton");
+
+const pending = sessionStorage.getItem("vpbPendingPreview");
+
+if (!pending) {
+  alert("No transfer details were found. Please start again.");
+  window.location.href = "Send-money.html";
+} else {
+  loadPreview();
+}
+
+document.getElementById("backButton").addEventListener("click", function() {
+  window.location.href = "Send-money.html";
+});
+
+async function loadPreview() {
+  try {
+    const transfer = JSON.parse(pending);
+
+    const { data: profile, error } = await supabase
+      .from("vpb_profiles")
+      .select("display_name, account_number, currency")
+      .eq("is_active", true)
+      .limit(1)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!profile) throw new Error("No active profile was found.");
+
+    document.getElementById("senderName").textContent =
+      profile.display_name || "Account";
+
+    document.getElementById("senderAccount").textContent =
+      profile.account_number || "-";
+
+    document.getElementById("recipientName").textContent =
+      transfer.recipient;
+
+    document.getElementById("recipientAccount").textContent =
+      transfer.account;
+
+    document.getElementById("recipientBank").textContent =
+      transfer.bank;
+
+    document.getElementById("description").textContent =
+      transfer.note || "No description provided";
+
+    document.getElementById("transactionDate").textContent =
+      new Date().toLocaleString();
+
+    document.getElementById("transferAmount").textContent =
+      `${profile.currency} ${Number(transfer.amount).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}`;
+
+    confirmButton.addEventListener("click", () => confirmTransfer(transfer));
+
+  } catch (error) {
+    showMessage(error.message || "Unable to load transfer details.", false);
+    confirmButton.disabled = true;
+  }
+}
+
+async function confirmTransfer(transfer) {
+  confirmButton.disabled = true;
+  confirmButton.textContent = "Processing...";
+
+  try {
+    const { error } = await supabase.rpc("submit_transfer", {
+      p_recipient_name: transfer.recipient,
+      p_recipient_account: transfer.account,
+      p_recipient_bank: transfer.bank,
+      p_amount: transfer.amount,
+      p_note: transfer.note || null
+    });
+
+    if (error) throw error;
+
+    sessionStorage.removeItem("vpbPendingPreview");
+
+    showMessage(
+      "transfer recorded successfully.",
+      true
+    );
+
+    confirmButton.textContent = "Transfer Confirmed";
+
+  } catch (error) {
+    showMessage(
+      error.message || "The transfer could not be processed.",
+      false
+    );
+
+    confirmButton.disabled = false;
+    confirmButton.textContent = "Confirm Transfer";
+  }
+}
+
+function showMessage(text, success) {
+  message.style.display = "block";
+  message.style.background = success ? "#e5f4e9" : "#fff0f0";
+  message.style.color = success ? "#075c3b" : "#a32626";
+  message.textContent = text;
+}
+</script>
+
+</body>
+</html>

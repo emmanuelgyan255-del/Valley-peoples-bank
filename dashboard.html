@@ -105,18 +105,23 @@
   padding:18px;
   color:#183b2b;
 ">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-    <strong>Notifications</strong>
-    <span style="font-size:11px; background:#e6f3ec; color:#087346; padding:5px 9px; border-radius:20px;">0 New</span>
+ <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+  <strong style="font-size:16px;">Notifications</strong>
+  <span style="font-size:11px; background:#fff4df; color:#94630d; padding:5px 10px; border-radius:20px; font-weight:600;">1 Update</span>
+</div>
+
+<div style="display:flex; gap:12px; padding:14px; background:#fffaf0; border:1px solid #f0dfb9; border-radius:10px;">
+  <div style="flex-shrink:0; width:34px; height:34px; display:flex; align-items:center; justify-content:center; background:#f7e8c5; border-radius:50%; color:#94630d;">
+    !
   </div>
 
-  <div style="text-align:center; padding:20px 5px;">
-    <div style="font-size:30px; margin-bottom:10px;">🔔</div>
-    <strong>No new notification</strong>
-    <p style="font-size:13px; color:#718078; margin-bottom:0;">
-      You're all caught up. Check back later for updates.
+  <div>
+    <strong style="font-size:14px; color:#79520c;">Account Pending Review</strong>
+    <p style="font-size:13px; color:#594b31; line-height:1.6; margin:7px 0 0;">
+      Your account is currently pending review. Please contact Customer Support for further assistance.
     </p>
   </div>
+</div>
 </div>
   
       <a href="account.html" title="Account Details" style="text-decoration:none; color:#075c3b; display:flex; align-items:center; justify-content:center; width:46px; height:46px; border:1px solid #dce9e1; border-radius:50%; background:#f5faf7;">
@@ -134,59 +139,133 @@
   </header>
 
   <main>
-    <div style="
-  background:#fff4df;
-  border-left:5px solid #d99a28;
-  padding:18px 22px;
-  border-radius:8px;
-  margin:0 0 25px;
-  color:#594313;
+   
+<div style="
+display:flex;
+align-items:flex-start;
+gap:15px;
+background:linear-gradient(135deg, #fffaf0, #fff4df);
+border:1px solid #ead6aa;
+border-left:5px solid #c69a45;
+padding:20px 22px;
+border-radius:12px;
+margin:0 0 25px;
+color:#594313;
+box-shadow:0 4px 14px rgba(80, 60, 20, 0.06);
 ">
-  <h3 style="margin:0 0 8px; color:#8a5b08;">
+<div style="
+  width:40px;
+  height:40px;
+  min-width:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f4e5c5;
+  border-radius:50%;
+  color:#94630d;
+  font-size:20px;
+  font-weight:700;
+">!</div>
+
+<div>
+  <div style="
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:#9a762e;
+    margin-bottom:5px;
+  ">Account Status</div>
+
+  <h3 style="margin:0 0 7px; color:#79520c; font-size:17px;">
     Account Pending Review
   </h3>
-  <p style="margin:0; line-height:1.6;">
+
+  <p style="margin:0; line-height:1.7; font-size:13px; color:#665638;">
     Your account is currently pending review.
     Please contact Customer Support for further assistance.
   </p>
-  
 </div>
+</div>
+
 
 <section class="welcome">
   <h1>Welcome, <span id="welcomeName">Loading...</span></h1>
   <p>Here's an overview of your account.</p>
 </section>
 
-<section class="balance">
-  <p>Current Balance</p>
 
-  
-<div style="display:flex; align-items:center; gap:12px;">
-  <h2 id="balanceAmount" style="margin:0;">Loading...</h2>
+<section class="balance" style="
+  background:linear-gradient(135deg, #075b3d, #063b2b);
+  color:white;
+  padding:28px;
+  border-radius:18px;
+  margin-bottom:25px;
+  box-shadow:0 10px 28px rgba(0,50,30,0.18);
+  position:relative;
+  overflow:hidden;
+">
 
-  <button
-    id="balanceToggle"
-    type="button"
-    onclick="toggleBalance()"
-    title="Hide or show balance"
-    aria-label="Hide balance"
-    style="border:none; background:transparent; cursor:pointer; padding:4px; color:inherit;"
-  >
-    <svg id="balanceEyeIcon" xmlns="http://www.w3.org/2000/svg"
-      width="23" height="23" viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round">
-      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
-      <circle cx="12" cy="12" r="3"/>
-    </svg>
-  </button>
-</div>
+  <div style="
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#d5c18a;
+    margin-bottom:18px;
+  ">Current Balance</div>
 
+  <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+    <h2 id="balanceAmount" style="
+      margin:0;
+      font-size:34px;
+      font-weight:700;
+      letter-spacing:0.5px;
+      color:#ffffff;
+    ">Loading...</h2>
 
-  <p style="margin-top:15px;">
+    <button
+      id="balanceToggle"
+      type="button"
+      onclick="toggleBalance()"
+      title="Hide or show balance"
+      aria-label="Hide balance"
+      style="
+        border:1px solid rgba(255,255,255,0.25);
+        background:rgba(255,255,255,0.10);
+        cursor:pointer;
+        padding:8px;
+        border-radius:9px;
+        color:white;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      "
+    >
+      <svg id="balanceEyeIcon" xmlns="http://www.w3.org/2000/svg"
+        width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+  </div>
+
+  <div style="
+    margin-top:20px;
+    width:45px;
+    height:3px;
+    background:#c9a75c;
+    border-radius:5px;
+  "></div>
+
+  <p style="margin-top:15px; color:#e5eadd; font-size:13px;">
     Account Holder: <span id="accountHolderName">Loading...</span>
   </p>
+
 </section>
+
 
    <section class="cards action-tiles">
   <a href="./Send-money.html" class="card action-tile">
@@ -292,18 +371,101 @@
     }
   }
 </style>
+
+
+<section class="spending-overview" style="
+  background:#ffffff;
+  padding:26px;
+  border-radius:18px;
+  margin-bottom:25px;
+  border:1px solid #e9eee9;
+  box-shadow:0 6px 22px rgba(0,0,0,0.045);
+">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+    <div>
+      <h3 style="margin:0; color:#183b2d; font-size:18px;">
+        Spending Analytics
+      </h3>
+      <p style="margin:6px 0 0; color:#89958e; font-size:12px;">
+        Your spending activity over time
+      </p>
+    </div>
+
+    <span style="
+      background:#eaf5ee;
+      color:#087b49;
+      padding:7px 12px;
+      border-radius:20px;
+      font-size:11px;
+      font-weight:700;
+    ">LAST 6 MONTHS</span>
+  </div>
+
+  <div style="
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    margin-top:26px;
+    flex-wrap:wrap;
+  ">
+    <div>
+      <p style="font-size:12px; color:#89958e; margin:0 0 7px;">
+        Total Spent
+      </p>
+      <h2 id="totalSpent" style="
+        margin:0;
+        color:#183b2d;
+        font-size:27px;
+        font-weight:700;
+      ">Loading...</h2>
+    </div>
+
+    <div style="text-align:right;">
+      <p style="font-size:12px; color:#89958e; margin:0 0 7px;">
+        Transactions
+      </p>
+      <h2 id="spendingCount" style="
+        margin:0;
+        color:#183b2d;
+        font-size:27px;
+        font-weight:700;
+      ">—</h2>
+    </div>
+  </div>
+
+  <div id="spendingChart" style="
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-around;
+    gap:12px;
+    height:175px;
+    margin-top:30px;
+    padding:0 5px;
+    border-bottom:1px solid #e8eee9;
+  ">
+    <p style="color:#89958e; font-size:12px;">
+      Loading chart...
+    </p>
+  </div>
+
+  <p id="spendingCaption" style="
+    color:#89958e;
+    font-size:12px;
+    margin:14px 0 0;
+  ">Based on recorded outgoing transactions.</p>
+
 <section class="transactions">
   <h3>Recent Transactions</h3>
 
   <div id="recentTransactions">
     <p>Loading transactions...</p>
   </div>
-</section>
 
+  <a href="transactions.html" class="view-transactions">
+    View All Transactions →
+  </a>
 </section>
-<a href="transactions.html" class="view-transactions">
-  View All Transactions →
-</a>
   </main>
   <script>
     let balanceVisible = true;
@@ -380,7 +542,7 @@ document.addEventListener("click", function(event) {
       document.getElementById("accountHolderName").textContent =
         "Unable to load profile";
       document.getElementById("recentTransactions").textContent =
-        "Could not load demo profile: " + (profileError?.message || "No active profile");
+        "Could not load profile: " + (profileError?.message || "No active profile");
       return;
     }
   
@@ -397,10 +559,133 @@ document.addEventListener("click", function(event) {
     document.getElementById("balanceAmount").textContent = formattedBalance;
   
     window.currentFormattedBalance = formattedBalance;
+
+    try {
+    // LOAD SIX-MONTH SPENDING CHART
+    const sixMonthsAgo = new Date();
+    sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 5);
+    sixMonthsAgo.setDate(1);
+    sixMonthsAgo.setHours(0, 0, 0, 0);
+
+    const { data: spendingTransactions, error: spendingError } = await supabase
+      .from("vpb_transactions")
+      .select("amount, transaction_date")
+      .eq("profile_id", profile.id)
+      .eq("transaction_type", "sent")
+      .gte("transaction_date", sixMonthsAgo.toISOString());
+
+    const totalSpentElement = document.getElementById("totalSpent");
+    const spendingCountElement = document.getElementById("spendingCount");
+    const spendingChart = document.getElementById("spendingChart");
+    const spendingCaption = document.getElementById("spendingCaption");
+
+    if (spendingError) {
+      totalSpentElement.textContent = "Unavailable";
+      spendingCountElement.textContent = "—";
+      spendingChart.textContent = "Could not load spending chart.";
+      spendingCaption.textContent = "Please try again later.";
+    } else {
+      const monthlySpending = [];
+
+      for (let i = 5; i >= 0; i--) {
+        const monthDate = new Date();
+        monthDate.setDate(1);
+        monthDate.setHours(0, 0, 0, 0);
+        monthDate.setMonth(monthDate.getMonth() - i);
+
+        monthlySpending.push({
+          date: monthDate,
+          label: monthDate.toLocaleDateString("en-US", { month: "short" }),
+          amount: 0
+        });
+      }
+
+      let totalSpent = 0;
+
+      spendingTransactions.forEach(transaction => {
+        const amount = Math.abs(Number(transaction.amount));
+        const transactionDate = new Date(transaction.transaction_date);
+
+        totalSpent += amount;
+
+        const month = monthlySpending.find(item =>
+          item.date.getMonth() === transactionDate.getMonth() &&
+          item.date.getFullYear() === transactionDate.getFullYear()
+        );
+
+        if (month) {
+          month.amount += amount;
+        }
+      });
+
+      const currencyFormat = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: profile.currency,
+        maximumFractionDigits: 0
+      });
+
+      totalSpentElement.textContent = currencyFormat.format(totalSpent);
+      spendingCountElement.textContent = spendingTransactions.length;
+
+      const maximum = Math.max(...monthlySpending.map(item => item.amount), 1);
+
+      spendingChart.innerHTML = "";
+
+      monthlySpending.forEach(month => {
+        const column = document.createElement("div");
+        column.style.cssText = `
+          flex:1;
+          min-width:0;
+          height:100%;
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+          justify-content:flex-end;
+          gap:9px;
+        `;
+
+        const bar = document.createElement("div");
+        const barHeight = month.amount > 0
+          ? Math.max((month.amount / maximum) * 125, 5)
+          : 3;
+
+        bar.style.cssText = `
+          width:100%;
+          max-width:38px;
+          height:${barHeight}px;
+          min-height:3px;
+          background:linear-gradient(180deg,#18a66b,#075b3d);
+          border-radius:7px 7px 2px 2px;
+          transition:height .3s ease;
+        `;
+
+        bar.title = `${month.label}: ${currencyFormat.format(month.amount)}`;
+
+        const label = document.createElement("span");
+        label.textContent = month.label;
+        label.style.cssText = `
+          font-size:11px;
+          color:#89958e;
+          font-weight:600;
+        `;
+
+        column.append(bar, label);
+        spendingChart.appendChild(column);
+      });
+
+      spendingCaption.textContent =
+        "Monthly outgoing spending over the last six months.";
+    }
+  } catch (chartError) {
+  console.error("Spending chart error:", chartError);
+  document.getElementById("spendingCaption").textContent =
+    "Spending chart temporarily unavailable.";
+}
+
   
     const { data: transactions, error: transactionError } = await supabase
       .from("vpb_transactions")
-      .select("description, amount, transaction_date, transaction_type")
+      .select("description, amount, transaction_date, transaction_type, status, recipient_name")
       .eq("profile_id", profile.id)
       .order("transaction_date", { ascending: false })
       .limit(7);
@@ -410,12 +695,12 @@ document.addEventListener("click", function(event) {
   
     if (transactionError) {
       container.textContent =
-        "Could not load demo transactions: " + transactionError.message;
+        "Could not load transactions: " + transactionError.message;
       return;
     }
   
     if (!transactions || transactions.length === 0) {
-      container.textContent = "No demo transactions available.";
+      container.textContent = "No transactions available.";
       return;
     }
   
@@ -438,17 +723,29 @@ document.addEventListener("click", function(event) {
       const details = document.createElement("div");
   
       const description = document.createElement("strong");
-      description.textContent = transaction.description;
+      description.textContent = transaction.transaction_type === "sent" && transaction.recipient_name
+  ? `Money sent to ${transaction.recipient_name}`
+  : transaction.description;
   
       const date = document.createElement("p");
-      date.textContent = new Date(transaction.transaction_date)
-        .toLocaleDateString("en-GB", {
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        });
-  
-      details.append(description, date);
+date.textContent = new Date(transaction.transaction_date)
+  .toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+date.style.margin = "5px 0";
+
+const status = document.createElement("p");
+status.textContent = transaction.status || "Completed";
+status.style.cssText = `
+  margin:5px 0 0;
+  font-size:12px;
+  font-weight:700;
+  color:${transaction.status === "COMPLETED" ? "#087346" : "#94630d"};
+`;
+
+details.append(description, date);
       info.append(icon, details);
   
       const amount = document.createElement("strong");
@@ -463,8 +760,31 @@ document.addEventListener("click", function(event) {
         ? "+" + formattedAmount
         : "-" + formattedAmount;
   
-      row.append(info, amount);
-      container.appendChild(row);
+        const amountDetails = document.createElement("div");
+amountDetails.style.cssText = `
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:5px;
+`;
+
+const transactionStatus = document.createElement("span");
+
+const displayedStatus = transaction.status || "Completed";
+transactionStatus.textContent = displayedStatus;
+
+const currentStatus = displayedStatus.trim().toUpperCase();
+
+transactionStatus.style.cssText = `
+  font-size:11px;
+  font-weight:700;
+  color:${currentStatus === "COMPLETED" ? "#087346" : "#b33b3b"};
+`;
+
+amountDetails.append(amount, transactionStatus);
+
+row.append(info, amountDetails);
+container.appendChild(row);
     });
   }
   

@@ -102,16 +102,26 @@
       <label for="account">Recipient Account Number</label>
       <input id="account" type="text" placeholder="Enter account reference" required>
 
-      <label for="bank">Receiving Bank</label>
-      <select id="bank" required>
-        <option value="">Select bank</option>
-        <option>Other Bank</option>
-        <option>JPMorgan Chase</option>
-        <option>Bank of America</option>
-        <option>Citi Bank</option>
-        <option>Wellsfargo</option>
-        <option>Valey Peoples Bank</option>
-      </select>
+    
+<label for="bank">Receiving Bank</label>
+<select id="bank" required>
+  <option value="">Select bank</option>
+  <option value="Other Bank">Other Bank</option>
+  <option value="JPMorgan Chase">JPMorgan Chase</option>
+  <option value="Bank of America">Bank of America</option>
+  <option value="Citi Bank">Citi Bank</option>
+  <option value="Wellsfargo">Wellsfargo</option>
+  <option value="Valey Peoples Bank">Valey Peoples Bank</option>
+</select>
+
+<div id="otherBankContainer" style="display:none; margin-top:12px;">
+  <label for="otherBankName">Other Bank Name</label>
+  <input
+    type="text"
+    id="otherBankName"
+    placeholder="Enter bank name"
+  >
+</div>
 
       <label for="amount">Amount (<span id="currencyLabel">Loading...</span>)</label>
       <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
@@ -169,14 +179,59 @@
   document.getElementById("currencyLabel").textContent = data[0].currency;
 }
 
-  document.getElementById("sendForm").addEventListener("submit", function(event) {
-    event.preventDefault();
+  
+const bankSelect = document.getElementById("bank");
+const otherBankContainer = document.getElementById("otherBankContainer");
+const otherBankName = document.getElementById("otherBankName");
 
-    const message = document.getElementById("message");
+bankSelect.addEventListener("change", function() {
+  const isOther = bankSelect.value === "Other Bank";
+
+  otherBankContainer.style.display = isOther ? "block" : "none";
+  otherBankName.required = isOther;
+
+  if (!isOther) {
+    otherBankName.value = "";
+  }
+});
+document.getElementById("sendForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const recipient = document.getElementById("recipient").value.trim();
+  const account = document.getElementById("account").value.trim();
+  const selectedBank = document.getElementById("bank").value;
+const bank = selectedBank === "Other Bank"
+  ? otherBankName.value.trim()
+  : selectedBank;
+  const amount = Number(document.getElementById("amount").value);
+  const note = document.getElementById("note").value.trim();
+
+  const message = document.getElementById("message");
+
+  if (
+    !recipient ||
+    !account ||
+    !bank ||
+    !Number.isFinite(amount) ||
+    amount <= 0
+  ) {
     message.style.display = "block";
-    message.textContent =
-      "Account pending review, please contact customer support or visit any branch";
-  });
+    message.textContent = "Please enter valid recipient details and an amount.";
+    return;
+  }
+
+  sessionStorage.setItem("vpbPendingPreview", JSON.stringify({
+    recipient,
+    account,
+    bank,
+    amount,
+    note
+  }));
+
+  window.location.href = "transaction-preview.html";
+});
+
+
 </script>
 
 </body>

@@ -304,6 +304,8 @@ header h2 { letter-spacing: 1px; }
 
     <div id="transactionList"></div>
 
+    <div id="yearFilters" class="filters" style="margin-top:20px; flex-wrap:wrap;"></div>
+
     <p id="noResults" class="message">
       No matching transactions found.
     </p>
@@ -329,6 +331,11 @@ header h2 { letter-spacing: 1px; }
     </div>
 
     <div class="modal-detail">
+      <span>Receiving Bank</span>
+      <strong id="detailBank"></strong>
+    </div>
+
+    <div class="modal-detail">
       <span>Date</span>
       <strong id="detailDate"></strong>
     </div>
@@ -345,7 +352,7 @@ header h2 { letter-spacing: 1px; }
 
     <div class="modal-detail">
       <span>Status</span>
-      <strong>completed</strong>
+      <strong id="detailStatus"></strong>
     </div>
   </div>
 </div>
@@ -366,6 +373,9 @@ let allTransactions = [];
 let currentFilter = "all";
 let currency = "USD";
 
+const currentYear = new Date().getFullYear();
+let selectedYear = currentYear;
+
 function formatAmount(amount, type) {
   const formatted = new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -383,9 +393,43 @@ function formatDate(dateValue) {
   });
 }
 
+function renderYearFilters() {
+  const yearFilters = document.getElementById("yearFilters");
+  yearFilters.innerHTML = "";
+
+  for (let year = currentYear; year >= 2023; year--) {
+    const button = document.createElement("button");
+
+    button.className = "filter";
+    button.textContent = year;
+    button.dataset.year = year;
+
+    if (selectedYear === year) {
+      button.classList.add("active");
+    }
+
+    button.addEventListener("click", function() {
+      selectedYear = year;
+      renderYearFilters();
+      renderTransactions();
+    });
+
+    yearFilters.appendChild(button);
+  }
+}
+
 function showTransaction(transaction) {
   document.getElementById("detailDescription").textContent =
     transaction.description;
+
+    const bankDetail = document.getElementById("detailBank")
+  .parentElement;
+
+bankDetail.style.display =
+  transaction.transaction_type === "sent" ? "flex" : "none";
+
+document.getElementById("detailBank").textContent =
+  transaction.recipient_bank || "Not provided";
 
   document.getElementById("detailDate").textContent =
     formatDate(transaction.transaction_date);
@@ -397,7 +441,8 @@ function showTransaction(transaction) {
     transaction.transaction_type === "received"
       ? "Money Received"
       : "Money Sent";
-
+      document.getElementById("detailStatus").textContent =
+  transaction.status || "Completed";
   modal.style.display = "flex";
 }
 
@@ -406,15 +451,31 @@ function renderTransactions() {
 
   const query = search.value.toLowerCase().trim();
 
-  const filtered = allTransactions.filter(transaction => {
+if (selectedYear < currentYear) {
+  transactionList.innerHTML = `
+    <p style="padding:20px 5px; color:#89938d; font-size:14px;">
+      Visit Bank for records.
+    </p>
+  `;
+
+  noResults.style.display = "none";
+  return;
+}
+
+const filtered = allTransactions.filter(transaction => {
     const matchesSearch =
       transaction.description.toLowerCase().includes(query);
 
-    const matchesFilter =
-      currentFilter === "all" ||
-      transaction.transaction_type === currentFilter;
+      const matchesFilter =
+  currentFilter === "all" ||
+  transaction.transaction_type === currentFilter;
 
-    return matchesSearch && matchesFilter;
+const transactionYear =
+  new Date(transaction.transaction_date).getFullYear();
+
+const matchesYear = transactionYear === selectedYear;
+
+return matchesSearch && matchesFilter && matchesYear;
   });
 
   filtered.forEach(transaction => {
@@ -434,7 +495,11 @@ function renderTransactions() {
     details.className = "details";
 
     const description = document.createElement("h4");
-    description.textContent = transaction.description;
+
+description.textContent =
+  transaction.transaction_type === "sent" && transaction.recipient_name
+    ? `Money sent to ${transaction.recipient_name}`
+    : transaction.description;
 
     const date = document.createElement("p");
     date.textContent = formatDate(transaction.transaction_date);
@@ -453,10 +518,20 @@ function renderTransactions() {
     );
 
     const status = document.createElement("span");
-    status.className = "status";
-    status.textContent = "completed";
+status.className = "status";
 
-    right.append(amount, status);
+const displayedStatus = transaction.status || "Completed";
+status.textContent = displayedStatus;
+
+const currentStatus = displayedStatus.trim().toUpperCase();
+
+status.style.background =
+  currentStatus === "COMPLETED" ? "#e7f3ec" : "#fce8e8";
+
+status.style.color =
+  currentStatus === "COMPLETED" ? "#087346" : "#b33b3b";
+
+right.append(amount, status);
     row.append(left, right);
 
     row.addEventListener("click", () => showTransaction(transaction));
@@ -502,7 +577,7 @@ async function loadTransactions() {
 
   const { data: transactions, error: transactionError } = await supabase
     .from("vpb_transactions")
-    .select("id, description, amount, transaction_date, transaction_type")
+    .select("id, description, amount, transaction_date, transaction_type, status, recipient_name, recipient_bank")
     .eq("profile_id", profile.id)
     .order("transaction_date", { ascending: false });
 
@@ -518,7 +593,8 @@ async function loadTransactions() {
   }));
 
   loadingMessage.style.display = "none";
-  renderTransactions();
+renderYearFilters();
+renderTransactions();
 }
 
 search.addEventListener("input", renderTransactions);
